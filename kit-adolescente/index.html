@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kit Adolescente Emocionalmente Forte | Para mães que querem voltar a conversar</title>
-<meta name="description" content="Mais de 200 páginas imprimíveis para ajudar seu adolescente a lidar com ansiedade e autoestima e a se abrir de novo. Download imediato.">
+<meta name="description" content="Guia completo para pais, com mais de 200 páginas e roteiros prontos para ajudar seu adolescente a se abrir de novo. Download imediato.">
 <meta name="robots" content="noindex">
 <!--
 =====================================================================
@@ -29,7 +29,7 @@ const CONFIG = {
 <script>
 /* Meta Pixel: código base (init + PageView). O ID vem só de CONFIG.pixelId */
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];if(CONFIG.pixelId.indexOf('PIXEL_ID')===0)return;t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-if(CONFIG.pixelId.indexOf('PIXEL_ID')!==0){fbq('init', CONFIG.pixelId);fbq('track', 'PageView');}
+if(CONFIG.pixelId.indexOf('PIXEL_ID')!==0){fbq('init', CONFIG.pixelId);fbq('track', 'PageView');fbq('track','ViewContent',{content_name:'Kit Adolescente Emocionalmente Forte',value:Number(String(CONFIG.preco).replace(',','.')),currency:'BRL'});}
 </script>
 <style>
 :root{--sal:#5E7F6E;--sal2:#46604f;--tinta:#26323B;--ceu:#DCE8EA;--creme:#FBF6EF;--terra:#D9774F;--terra2:#bd5f39;--areia:#F4E6D8}
@@ -228,21 +228,54 @@ footer p{margin-bottom:6px;max-width:760px;margin-left:auto;margin-right:auto}
  .hero2 h1{font-size:1.75rem}.frase{font-size:1.25rem}
  .h2grid{padding-top:18px}
 }
+
+/* HERO v3: compacto */
+.hero3{padding:0;background:var(--creme)}
+.h3grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;padding:44px 18px}
+.h3txt{text-align:left;max-width:560px}
+.hero3 h1{font-size:2.05rem;line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
+.hero3 .lead{font-size:1.05rem;color:#4b5a63;margin:0 0 20px}
+.hero3 .btn{display:inline-block;font-size:1.05rem;padding:15px 30px}
+.hero3 .micro{font-size:.86rem;color:#6b7880;margin-top:12px}
+.h3img{border-radius:18px;overflow:hidden;box-shadow:0 12px 32px rgba(38,50,59,.16);aspect-ratio:4/5;max-height:560px}
+.h3img img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+@media(max-width:860px){
+ .h3grid{grid-template-columns:1fr;gap:0;padding:0}
+ .h3img{order:-1;border-radius:0;box-shadow:none;aspect-ratio:auto;height:230px;max-height:none}
+ .h3img img{object-position:center 35%}
+ .h3txt{padding:20px 20px 26px;max-width:none}
+ .hero3 h1{font-size:1.55rem;margin-bottom:8px}
+ .hero3 .lead{font-size:1rem;margin-bottom:16px}
+ .hero3 .btn{display:block;width:100%;text-align:center;padding:15px 14px}
+ .hero3 .micro{text-align:center}
+}
+@media(max-width:360px){.h3img{height:200px}.hero3 h1{font-size:1.4rem}}
+
+/* v4: capítulos */
+.caps{margin-top:26px;text-align:left}
+.capg{margin-bottom:22px}
+.capg h3{font-size:1.1rem;color:var(--sal2);margin-bottom:10px;padding-left:4px}
+.capg .mods2{margin-top:0}
+.estrutura{background:#fff;border:2px dashed var(--sal);border-radius:16px;padding:20px 22px;margin-top:6px}
+.estrutura h3{font-size:1.1rem;margin-bottom:8px;color:var(--sal2)}
+.estrutura ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}
+.estrutura li{padding-left:26px;position:relative;font-size:.96rem}
+.estrutura li:before{content:"✓";position:absolute;left:0;color:var(--sal);font-weight:900}
+@media(max-width:560px){.estrutura ul{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="top">Material digital imprimível · Download imediato após a compra</div>
+<div class="top">Guia digital para pais · Download imediato após a compra</div>
 
 <!-- BLOCO 1: HERO EMOCIONAL (dor da mãe) -->
-<header class="hero2"><div class="wrap h2grid">
- <div>
-  <div class="eyebrow">Para mães de adolescentes de 13 a 18 anos</div>
-  <h1>Seu adolescente diz “tô bem”. <em>Mas a porta do quarto continua fechada.</em></h1>
-  <p class="lead">Você sente a distância crescer e não sabe como chegar até seu filho ou sua filha. Você não está sozinha, e existe um jeito simples e sem pressão de começar a conversa de novo.</p>
-  <a class="btn" href="https://pay.kiwify.com.br/VZxaEYz" data-checkout>Quero ajudar meu adolescente a se abrir</a>
-  <p class="mini" style="text-align:left">De R$<span data-ancora>67</span> por R$<span data-preco>37</span> · <span data-garantia>7</span> dias de garantia · Download imediato</p>
+<header class="hero3"><div class="wrap h3grid">
+ <div class="h3txt">
+  <h1>A porta do quarto está fechada. E você não sabe como ajudar seu adolescente.</h1>
+  <p class="lead">Um guia para pais com roteiros prontos para ajudar seu filho ou sua filha a se abrir de novo.</p>
+  <a class="btn" href="https://pay.kiwify.com.br/VZxaEYz" data-checkout>Quero ajudar meu adolescente</a>
+  <p class="micro">De R$<span data-ancora>67</span> por R$<span data-preco>37</span> · <span data-garantia>7</span> dias de garantia</p>
  </div>
- <div><div class="ph tall"><img src="images/cena-porta.jpg" alt="Mãe encostada na parede do corredor, preocupada, ao lado da porta fechada do quarto"></div></div>
+ <div class="h3img"><img src="images/cena-porta.jpg" alt="Mãe encostada na parede do corredor, preocupada, ao lado da porta fechada do quarto"></div>
 </div></header>
 
 <!-- BLOCO 2: FRASES QUE A MÃE RECONHECE -->
@@ -273,10 +306,10 @@ footer p{margin-bottom:6px;max-width:760px;margin-left:auto;margin-right:auto}
 <!-- BLOCO 4: HISTÓRIA DE TRANSFORMAÇÃO (narrativa ilustrativa) -->
 <section class="hist"><div class="wrap"><div class="box">
  <span class="tagh">IMAGINE UMA NOITE DIFERENTE</span>
- <h2>Uma folha, uma caneta e nenhuma cobrança</h2>
+ <h2>Uma frase certa e nenhuma cobrança</h2>
  <p>Terça-feira à noite. A mesma cena de sempre: o jantar quase intocado, o “tô bem” de costume, a porta que se fecha.</p>
- <p>Dessa vez, você não pergunta nada. Imprime uma folha do Kit, escreve um bilhete curto (“sem pressa, se quiser preencher, está aí”) e deixa ao lado do carregador do celular.</p>
- <p>Nos dias seguintes, nada de cobrança. Até que, numa noite, a folha volta para a mesa preenchida. Algumas linhas tortas, escritas rápido. Uma delas diz: <b>“às vezes eu me cobro demais”</b>.</p>
+ <p>Dessa vez, você não pergunta nada. Lembra de uma frase do guia, bate na porta e diz só: “vou deixar seu lanche aqui. Quando quiser conversar, eu estou na sala.”</p>
+ <p>Nos dias seguintes, nada de cobrança. Até que, numa noite, a porta se abre um pouco e seu adolescente se senta no sofá, meio sem jeito, e solta: <b>“às vezes eu me cobro demais”</b>.</p>
  <p class="fr">Você respira fundo. Não corrige, não dá sermão. Só diz: “obrigada por me mostrar.”</p>
  <p>No fim de semana, vocês estão na cozinha, e a conversa que parecia impossível começa sozinha.</p>
  <p>Não acontece de um dia para o outro, e cada família tem o seu ritmo. Mas muitas vezes é assim que a porta começa a se abrir: devagar, com respeito e sem pressão.</p>
@@ -298,16 +331,16 @@ footer p{margin-bottom:6px;max-width:760px;margin-left:auto;margin-right:auto}
 
 <!-- BLOCO 6: O PRODUTO + OFERTA -->
 <section class="prod"><div class="wrap pgrid">
- <div><img class="sombra" loading="lazy" src="images/hero-kit.jpg" alt="Kit Adolescente Emocionalmente Forte: capa, tablet e folhas imprimíveis"></div>
+ <div><img class="sombra" loading="lazy" src="images/hero-guia-aberto.jpg" alt="Guia Adolescente Emocionalmente Forte aberto, com a capa ao lado"></div>
  <div>
   <div class="eyebrow">Conheça o Kit</div>
   <h2>Kit Adolescente Emocionalmente Forte</h2>
-  <p style="margin:10px 0 16px">Mais de 200 páginas imprimíveis com atividades sobre ansiedade, autoestima, emoções, limites e comunicação, para adolescentes de 13 a 18 anos. Baseado em técnicas usadas por psicólogos.</p>
+  <p style="margin:10px 0 16px">O guia completo para pais: mais de 200 páginas e 13 capítulos sobre conversa, fechamento, crises, ansiedade, autoestima, celular, limites, escola e conexão no dia a dia. Com roteiros prontos e “o que dizer” e “o que evitar”. Baseado em técnicas usadas por psicólogos.</p>
   <div class="preco"><span class="de">De <s>R$<span data-ancora>67</span></s></span><span class="por">por R$<span data-preco>37</span></span><span class="tag">Pagamento único</span></div>
   <div class="avista">à vista, sem mensalidade</div>
   <ul class="checks">
-   <li>Mais de 200 páginas em PDF para imprimir</li>
-   <li>Para adolescentes que não gostam de falar</li>
+   <li>Mais de 200 páginas, 13 capítulos e anexos de bolso</li>
+   <li>Frases prontas para o que dizer e o que evitar</li>
    <li>Bônus: Diário de Autocuidado</li>
    <li>Download imediato, sem agendar e sem fila</li>
   </ul>
@@ -317,38 +350,54 @@ footer p{margin-bottom:6px;max-width:760px;margin-left:auto;margin-right:auto}
 </div></section>
 
 <div class="selos"><div class="wrap"><ul>
- <li>Folhas imprimíveis</li><li>Baseado em técnicas usadas por psicólogos</li><li>Ansiedade</li><li>Limites</li><li>Autoestima</li><li>Download imediato</li>
+ <li>Guia para pais</li><li>Baseado em técnicas usadas por psicólogos</li><li>Ansiedade</li><li>Limites</li><li>Autoestima</li><li>Download imediato</li>
 </ul></div></div>
 
 <!-- BLOCO 7: O QUE TEM DENTRO -->
 <section><div class="wrap">
- <h2>O que tem dentro do Kit</h2>
- <p class="sub">Oito módulos organizados, para você escolher por onde começar.</p>
- <img class="sombra" loading="lazy" src="images/dentro.jpg" alt="Painel com as páginas dos oito módulos do Kit" style="max-width:760px;margin:0 auto">
- <div class="mods2">
-  <div class="m2"><i>1</i><b>Guia do Cérebro Adolescente</b><span>Por que as emoções ficam tão intensas nessa fase</span></div>
-  <div class="m2"><i>2</i><b>Kit Ansiedade</b><span>Grounding e manejo do estresse para usar em casa</span></div>
-  <div class="m2"><i>3</i><b>Armadilhas do Pensamento</b><span>Para perceber e equilibrar pensamentos que pesam</span></div>
-  <div class="m2"><i>4</i><b>Identidade e Autoconfiança</b><span>Autoconhecimento com gentileza</span></div>
-  <div class="m2"><i>5</i><b>Regulação Emocional</b><span>Ferramentas para lidar com emoções intensas</span></div>
-  <div class="m2"><i>6</i><b>Relacionamentos e Comunicação</b><span>Folhas para treinar o diálogo em casa e na escola</span></div>
-  <div class="m2"><i>7</i><b>Limites e Autorreflexão</b><span>Dizer “não” com respeito</span></div>
-  <div class="m2"><i>8</i><b>Cartões de Autocuidado</b><span>Para recortar e sortear um por dia</span></div>
+ <h2>O que tem dentro do Guia</h2>
+ <p class="sub">13 capítulos para pais e mães, com mais de 200 páginas. Cada capítulo traz uma explicação simples, uma situação real, “o que dizer” e “o que evitar” com frases prontas, e um passo a passo.</p>
+<div class="caps">
+ <div class="capg"><h3>Entender o que está acontecendo</h3><div class="mods2">
+  <div class="m2"><i>1</i><b>Cérebro do adolescente</b><span>Por que muda, se afasta e reage forte; o que é fase e o que é alerta.</span></div>
+  <div class="m2"><i>2</i><b>Você não é o vilão</b><span>Seu cansaço e sua culpa; sair do modo briga para o modo ponte.</span></div>
+  <div class="m2"><i>3</i><b>Conversar sem interrogatório</b><span>Escuta ativa, perguntas que abrem conversa e o momento certo, com 30 frases prontas.</span></div>
+ </div></div>
+ <div class="capg"><h3>Quando a porta se fecha</h3><div class="mods2">
+  <div class="m2"><i>4</i><b>Quando se fecha no quarto</b><span>Privacidade saudável ou isolamento; reaproximar sem invadir, com plano de 7 dias.</span></div>
+  <div class="m2"><i>5</i><b>Explosões e gritos</b><span>Passo a passo para a crise (antes, durante e depois) e o que nunca dizer no calor da briga.</span></div>
+  <div class="m2"><i>6</i><b>Ansiedade</b><span>Sinais que os pais não percebem, como acalmar junto e o que dizer e evitar.</span></div>
+  <div class="m2"><i>7</i><b>Tristeza e autoestima</b><span>Apoiar sem minimizar; comparação, corpo e redes sociais.</span></div>
+ </div></div>
+ <div class="capg"><h3>O dia a dia em casa, na escola e com os amigos</h3><div class="mods2">
+  <div class="m2"><i>8</i><b>Celular, redes e jogos</b><span>Regras sem guerra, acordo familiar e o que fazer quando burla.</span></div>
+  <div class="m2"><i>9</i><b>Limites e consequências</b><span>Firmeza com afeto, combinados e cumprir sem humilhar.</span></div>
+  <div class="m2"><i>10</i><b>Escola e pressão</b><span>Cobrar sem esmagar, organização e bullying.</span></div>
+  <div class="m2"><i>11</i><b>Amizades e primeiros amores</b><span>Orientar sem proibir tudo.</span></div>
+ </div></div>
+ <div class="capg"><h3>Cuidar e manter a conexão</h3><div class="mods2">
+  <div class="m2"><i>12</i><b>Sinais de alerta: quando procurar ajuda</b><span>Quando procurar um profissional, como falar sobre isso, CVV (188) e CAPS. Orientação, sem diagnóstico.</span></div>
+  <div class="m2"><i>13</i><b>Como manter a conexão no dia a dia</b><span>Pequenos hábitos para continuar perto depois que a conversa volta.</span></div>
+ </div></div>
+</div>
+ <div class="estrutura">
+  <h3>Em cada capítulo</h3>
+  <ul>
+   <li>Explicação simples do que está acontecendo</li>
+   <li>Uma situação real, do jeito que acontece em casa</li>
+   <li>“O que dizer” e “o que evitar”, com frases prontas</li>
+   <li>Passo a passo e, no máximo, um checklist curto</li>
+  </ul>
  </div>
- <div class="extra" style="margin-top:20px;background:var(--ceu);border-radius:16px;padding:18px 22px;text-align:center"><b style="color:var(--sal2)">E mais:</b> mapa de gatilhos, plano de apoio e rede de apoio, checklists de enfrentamento e registro de progresso.</div>
- <div class="paginas">
-  <img loading="lazy" src="images/pagina-ansiedade.jpg" alt="Página do Kit Ansiedade, com exercício de grounding">
-  <img loading="lazy" src="images/pagina-pensamentos.jpg" alt="Página das Armadilhas do Pensamento">
-  <img loading="lazy" src="images/pagina-limites.jpg" alt="Página de Limites e Autorreflexão">
- </div>
+ <div class="extra" style="margin-top:20px;background:var(--ceu);border-radius:16px;padding:18px 22px;text-align:center"><b style="color:var(--sal2)">Anexos:</b> roteiros de bolso e checklist semanal.</div>
 </div></section>
 
 <!-- BLOCO 8: NO CELULAR -->
 <section class="cel"><div class="wrap pgrid">
- <div><h2>Baixou, imprimiu, começou</h2>
-  <p style="margin:10px 0 14px">Assim que o pagamento é confirmado, o acesso chega no seu e-mail. Você abre no celular, imprime as folhas que quiser e já pode deixar a primeira na mesa hoje à noite.</p>
+ <div><h2>Baixou, leu, começou</h2>
+  <p style="margin:10px 0 14px">Assim que o pagamento é confirmado, o acesso chega no seu e-mail. Você abre no celular e já pode ler o capítulo que faz mais sentido agora, hoje à noite.</p>
   <p><a class="btn" href="https://pay.kiwify.com.br/VZxaEYz" data-checkout>Quero receber agora</a></p></div>
- <div><img class="sombra" loading="lazy" src="images/celular.jpg" alt="Celular mostrando o download do Kit" style="max-width:420px;margin:0 auto"></div>
+ <div><img class="sombra" loading="lazy" src="images/celular-guia.jpg" alt="Celular mostrando o guia no formato digital" style="max-width:420px;margin:0 auto"></div>
 </div></section>
 
 <!-- BLOCO 9: BÔNUS -->
@@ -363,12 +412,12 @@ footer p{margin-bottom:6px;max-width:760px;margin-left:auto;margin-right:auto}
  <h2>Por que o Kit é diferente</h2>
  <p class="sub">Compare com o que você provavelmente já tentou.</p>
  <table class="tbl">
-  <thead><tr><th></th><th class="kit">Kit Adolescente</th><th>Folhas soltas da internet</th><th>Conselhos aleatórios</th></tr></thead>
+  <thead><tr><th></th><th class="kit">Kit Adolescente</th><th>Dicas soltas da internet</th><th>Conselhos aleatórios</th></tr></thead>
   <tbody>
    <tr><td>Sequência organizada por tema</td><td class="kit sim">✓</td><td class="no">✕</td><td class="no">✕</td></tr>
    <tr><td>Feito para a idade de 13 a 18 anos</td><td class="kit sim">✓</td><td class="no">Varia</td><td class="no">✕</td></tr>
-   <tr><td>Passo a passo para a mãe usar junto</td><td class="kit sim">✓</td><td class="no">✕</td><td class="no">✕</td></tr>
-   <tr><td>Folhas prontas para imprimir</td><td class="kit sim">✓</td><td class="sim">✓</td><td class="no">✕</td></tr>
+   <tr><td>Passo a passo para os pais</td><td class="kit sim">✓</td><td class="no">✕</td><td class="no">✕</td></tr>
+   <tr><td>Frases prontas: o que dizer e o que evitar</td><td class="kit sim">✓</td><td class="sim">✓</td><td class="no">✕</td></tr>
    <tr><td>Acesso imediato</td><td class="kit sim">✓</td><td class="no">Depende</td><td class="sim">✓</td></tr>
    <tr><td>Bônus Diário de Autocuidado</td><td class="kit sim">✓</td><td class="no">✕</td><td class="no">✕</td></tr>
   </tbody>
@@ -381,10 +430,10 @@ footer p{margin-bottom:6px;max-width:760px;margin-left:auto;margin-right:auto}
  <h2>Por que as mães gostam do Kit</h2>
  <p class="sub">Simples de usar, sem exigir que o seu adolescente “esteja pronto”.</p>
  <div class="g4">
-  <div class="ben"><div class="n">1</div><h3>Começa sem pressão</h3><p>O adolescente pode preencher as folhas sem ajuda, no próprio tempo, sem se sentir pressionado.</p></div>
-  <div class="ben"><div class="n">2</div><h3>Abre a conversa</h3><p>As folhas dão assunto e vocabulário para falar do que seu filho ou sua filha sente.</p></div>
-  <div class="ben"><div class="n">3</div><h3>Ferramentas práticas</h3><p>Exercícios curtos que seu adolescente pode usar em casa, na escola ou antes de uma prova.</p></div>
-  <div class="ben"><div class="n">4</div><h3>Ajuda você também</h3><p>Orientações para a mãe entender e acompanhar sem invadir.</p></div>
+  <div class="ben"><div class="n">1</div><h3>Começa sem pressão</h3><p>Você aprende a se aproximar sem pressionar seu adolescente.</p></div>
+  <div class="ben"><div class="n">2</div><h3>Abre a conversa</h3><p>Os roteiros dão as palavras certas para conversar sobre o que seu filho ou sua filha sente.</p></div>
+  <div class="ben"><div class="n">3</div><h3>Ferramentas práticas</h3><p>Passo a passo para crise, fechamento, celular e ansiedade, para usar em casa.</p></div>
+  <div class="ben"><div class="n">4</div><h3>Ajuda você também</h3><p>Um guia para você entender e se aproximar sem invadir.</p></div>
  </div>
  <p style="text-align:center;margin-top:28px"><a class="btn" href="https://pay.kiwify.com.br/VZxaEYz" data-checkout>Quero o Kit agora</a></p>
 </div></section>
@@ -403,25 +452,25 @@ footer p{margin-bottom:6px;max-width:760px;margin-left:auto;margin-right:auto}
  <h2>Perguntas frequentes</h2>
  <div class="w" style="margin-top:26px">
   <details><summary>Para quem é o Kit?</summary><p>Para mães e pais de adolescentes de 13 a 18 anos que sentem que seu adolescente anda com ansiedade, insegurança ou se fechando e querem um ponto de partida organizado em casa.</p></details>
-  <details><summary>Meu adolescente não gosta de falar sobre sentimentos. Funciona?</summary><p>O material foi pensado para esses casos: muitas atividades são de escrever, marcar e refletir em particular, sem precisar conversar logo de início. Não dá para prometer um resultado, mas é uma porta de entrada mais leve.</p></details>
+  <details><summary>Meu adolescente não gosta de falar sobre sentimentos. Funciona?</summary><p>O guia foi pensado para esses casos: ele mostra como abrir conversa sem interrogatório, qual é o momento certo e traz frases prontas para você usar. Não dá para prometer um resultado, mas é uma porta de entrada mais leve. Não dá para prometer um resultado, mas é uma porta de entrada mais leve.</p></details>
   <details><summary>De onde vem o conteúdo?</summary><p>O conteúdo é baseado em técnicas usadas por psicólogos, mas é um material educativo de apoio. Ele não substitui consulta, terapia ou acompanhamento profissional.</p></details>
   <details><summary>Substitui a terapia?</summary><p>Não. Se você percebe sofrimento intenso, isolamento prolongado ou risco, procure um profissional de saúde mental. Em situação de crise, o CVV atende 24 horas pelo telefone 188.</p></details>
   <details><summary>Como recebo o material?</summary><p>É um produto digital em PDF. Depois da confirmação do pagamento, o acesso chega no e-mail informado na compra. Nada é enviado fisicamente.</p></details>
-  <details><summary>Posso imprimir quantas vezes quiser?</summary><p>Sim, para uso pessoal e da sua família.</p></details>
-  <details><summary>Preciso usar tudo de uma vez?</summary><p>Não. Escolha o módulo que faz mais sentido agora e siga no ritmo do seu adolescente.</p></details>
-  <details><summary>Os pais podem usar também?</summary><p>Sim. O Kit tem orientações para você acompanhar as atividades e conversar com mais calma.</p></details>
+  <details><summary>Preciso que meu adolescente leia o material?</summary><p>Não. O guia é para você, pai ou mãe. Ele traz o que dizer e o que fazer, e o bônus Diário de Autocuidado é para seu adolescente, se quiser usar.</p></details>
+  <details><summary>Preciso usar tudo de uma vez?</summary><p>Não. Escolha o capítulo que faz mais sentido agora e siga no ritmo do seu adolescente.</p></details>
+  <details><summary>Serve para pais e mães?</summary><p>Sim. O guia foi escrito para pais e mães de adolescentes, e qualquer um dos dois pode usar.</p></details>
  </div>
 </div></section>
 
 
 <!-- BLOCO FINAL: CTA -->
 <section class="final"><div class="wrap">
- <div class="ph"><img loading="lazy" src="images/cena-mae-mesa.jpg" alt="Mãe à mesa, sorrindo, com as folhas do Kit espalhadas"></div>
+ <div class="ph"><img loading="lazy" src="images/cena-mae-lendo.jpg" alt="Mãe lendo o guia no sofá"></div>
  <h2>A porta ainda está fechada. Comece hoje à noite.</h2>
- <p class="sub" style="color:#cfd8dc">Baixe o Kit, imprima a primeira folha e deixe na mesa. Às vezes é só isso que abre a porta.</p>
+ <p class="sub" style="color:#cfd8dc">Baixe o guia e escolha uma frase para usar hoje. Às vezes é só isso que abre a porta.</p>
  <div class="faixa-oferta">
   <div class="preco"><span class="de">De <s>R$<span data-ancora>67</span></s></span><span class="por">por R$<span data-preco>37</span></span><span class="tag">Pagamento único</span></div>
-  <ul><li>Mais de 200 páginas imprimíveis</li><li>Bônus: Diário de Autocuidado</li><li>Download imediato</li><li><span data-garantia>7</span> dias de garantia</li></ul>
+  <ul><li>Mais de 200 páginas, guia completo para pais</li><li>Bônus: Diário de Autocuidado</li><li>Download imediato</li><li><span data-garantia>7</span> dias de garantia</li></ul>
   <a class="btn" href="https://pay.kiwify.com.br/VZxaEYz" data-checkout>Quero o Kit agora</a>
   <p class="mini" style="color:#aab5ba">🔒 Compra segura pela Kiwify</p>
  </div>
@@ -441,8 +490,10 @@ footer p{margin-bottom:6px;max-width:760px;margin-left:auto;margin-right:auto}
 document.querySelectorAll('[data-preco]').forEach(e=>e.textContent=CONFIG.preco);
 document.querySelectorAll('[data-ancora]').forEach(e=>e.textContent=CONFIG.ancora);
 document.querySelectorAll('[data-garantia]').forEach(e=>e.textContent=CONFIG.garantiaDias);
+/* Repassa UTM, fbclid e src/sck da URL para o checkout (Kiwify). Sem Purchase aqui: a Kiwify registra. */
+var ckUrl=(function(){try{var u=new URL(CONFIG.checkoutUrl),q=new URLSearchParams(location.search);q.forEach(function(v,k){if(/^(utm_|fbclid$|src$|sck$)/.test(k))u.searchParams.set(k,v);});return u.toString();}catch(e){return CONFIG.checkoutUrl;}})();
 document.querySelectorAll('[data-checkout]').forEach(function(a){
-  a.setAttribute('href',CONFIG.checkoutUrl);
+  a.setAttribute('href',ckUrl);
   a.addEventListener('click',function(){
     if(window.fbq && CONFIG.pixelId.indexOf('PIXEL_ID')!==0){fbq('track','InitiateCheckout',{value:Number(String(CONFIG.preco).replace(',','.')),currency:'BRL'});}
   });
