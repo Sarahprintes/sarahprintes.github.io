@@ -494,9 +494,6 @@ document.querySelectorAll('[data-garantia]').forEach(e=>e.textContent=CONFIG.gar
 var ckUrl=(function(){try{var u=new URL(CONFIG.checkoutUrl),q=new URLSearchParams(location.search);q.forEach(function(v,k){if(/^(utm_|fbclid$|src$|sck$)/.test(k))u.searchParams.set(k,v);});return u.toString();}catch(e){return CONFIG.checkoutUrl;}})();
 document.querySelectorAll('[data-checkout]').forEach(function(a){
   a.setAttribute('href',ckUrl);
-  a.addEventListener('click',function(){
-    if(window.fbq && CONFIG.pixelId.indexOf('PIXEL_ID')!==0){fbq('track','InitiateCheckout',{value:Number(String(CONFIG.preco).replace(',','.')),currency:'BRL'});}
-  });
 });
 </script>
 </body>
