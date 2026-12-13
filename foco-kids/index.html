@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desafio Foco Kids: 100 atividades pra tirar seu filho da tela</title>
+<meta name="description" content="100+ atividades imprimíveis sem tela para treinar foco, memória, lógica e coordenação em 10 minutos por dia. De 3 a 14 anos. + 14 bônus.">
+<script>
+/* ===== CONSTANTES FÁCEIS DE TROCAR ===== */
+var PRECO = "R$27,90";          // preço exibido
+var PRECO_VALOR = 27.90;        // preço numérico (usado no Pixel)
+var ANCORA = "R$97";            // preço riscado ("De ...")  (provisório)
+var GARANTIA_DIAS = "7";        // dias de garantia; "" remove todas as menções (provisório)
+var CHECKOUT_URL = "https://pay.kiwify.com.br/sQfso9k"; // checkout Kiwify
+var PIXEL_ID = "1776424397212781"; // Meta Pixel do Desafio Foco Kids
+var EMAIL_SUPORTE = "sarahprintes00@gmail.com";
+/* Ofertas do bloco 5. Para virar 2 kits, adicione outro item (destaque:true mostra "Mais popular") */
+var OFERTAS = [
+  {id:"kit1", nome:"Desafio Foco Kids", descricao:"100+ atividades sem tela para imprimir", preco:"R$27,90", precoValor:27.90, ancora:"R$97", destaque:false, url:CHECKOUT_URL}
+];
+</script>
+<!-- Meta Pixel base -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', PIXEL_ID);
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1776424397212781&ev=PageView&noscript=1" alt=""></noscript>
+<style>
+:root{--creme:#FFF8EE;--teal:#0F5C63;--teal2:#0b474d;--coral:#FF6B4A;--coral2:#e9532f;--sol:#FFC93C;--txt:#2B2B2B;--card:#fff;--soft:#FDEBD3;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--creme);color:var(--txt);line-height:1.55;font-size:17px;padding-bottom:84px;-webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{line-height:1.18;color:var(--teal);font-weight:800;letter-spacing:-.01em}
+h1{font-size:1.75rem}h2{font-size:1.55rem;text-align:center;margin-bottom:.6rem}h3{font-size:1.1rem}
+section{padding:42px 18px}
+.wrap{max-width:1080px;margin:0 auto}
+.sub{text-align:center;max-width:640px;margin:0 auto 26px;color:#555}
+.stars{color:var(--sol);letter-spacing:2px;font-size:1.05rem}
+/* 1 */
+.topbar{background:var(--teal);color:#fff;font-weight:700;font-size:.9rem;text-align:center;padding:8px 12px}
+.promo{background:var(--sol);color:#3b2a00;overflow:hidden;white-space:nowrap;font-weight:800;font-size:.85rem;padding:7px 0}
+.promo .trk{display:inline-block;padding-left:100%;animation:mq 28s linear infinite}
+.promo span{margin-right:48px}
+@keyframes mq{to{transform:translateX(-100%)}}
+header.brand{padding:12px 18px;text-align:center;font-weight:900;color:var(--teal);font-size:1.15rem;border-bottom:1px solid #f0e2cc}
+/* botões */
+.btn{display:block;width:100%;max-width:460px;margin:18px auto 0;background:var(--coral);color:#fff;text-align:center;text-decoration:none;font-weight:900;font-size:1.05rem;padding:17px 18px;border-radius:999px;box-shadow:0 6px 0 var(--coral2),0 12px 22px rgba(255,107,74,.28);transition:transform .1s;text-transform:uppercase;letter-spacing:.02em}
+.btn:active{transform:translateY(3px)}
+.pulse{animation:pl 2.2s infinite}
+@keyframes pl{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.preco{text-align:center;margin-top:14px}
+.preco s{color:#8a8a8a;font-size:1.05rem}
+.preco b{display:block;font-size:2.3rem;color:var(--teal);line-height:1.1}
+.preco small{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;font-size:.8rem;margin-top:4px}
+/* 2 hero */
+.hero{padding-top:26px}
+.hero .grid{display:grid;gap:20px}
+.hero h1{text-align:center}
+.hero .lead{text-align:center;color:#444;margin-top:10px}
+.rate{text-align:center;font-size:.9rem;margin-top:8px;font-weight:600;color:#555}
+.car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:var(--r);-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.car img{flex:0 0 88%;scroll-snap-align:center;border-radius:var(--r);aspect-ratio:3/4;object-fit:contain;background:#fff}
+.pts{list-style:none;display:grid;gap:10px;margin-top:16px}
+.pts li{background:#fff;border-radius:14px;padding:12px 14px 12px 48px;position:relative;box-shadow:0 2px 8px rgba(15,92,99,.08)}
+.pts li:before{content:"✓";position:absolute;left:14px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;text-align:center;line-height:26px;font-weight:900}
+.pts b{color:var(--teal)}
+/* 3 bonus */
+.bg2{background:var(--soft)}
+.bonus-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.bonus{position:relative;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.07)}
+.bonus img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.bonus figcaption{font-size:.82rem;font-weight:700;text-align:center;padding:8px 6px;color:var(--teal);line-height:1.2}
+.gratis{position:absolute;top:8px;left:8px;background:var(--coral);color:#fff;font-size:.65rem;font-weight:900;padding:3px 8px;border-radius:999px;z-index:1}
+/* depoimentos */
+.dep-grid{display:grid;gap:14px}
+.dep{background:#fff;border-radius:var(--r);padding:18px;box-shadow:0 3px 12px rgba(15,92,99,.09)}
+.dep .who{display:flex;align-items:center;gap:12px;margin-top:12px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.dep:nth-child(2) .av{background:var(--coral)}.dep:nth-child(3) .av{background:#c98e00}
+.dep q{display:block;font-style:normal;margin-top:6px;quotes:none}.dep q:before,.dep q:after{content:none}
+.dep .t{font-weight:800;color:var(--teal);margin-top:6px}
+.who small{display:block;color:#777;font-size:.8rem}
+.aviso{text-align:center;font-size:.8rem;color:#777;margin-top:14px}
+/* 5 oferta */
+.ofertas{display:grid;gap:18px;max-width:520px;margin:0 auto}
+.ofertas.dois{max-width:900px}
+.of{background:#fff;border:3px solid var(--teal);border-radius:22px;padding:24px 20px;text-align:center;position:relative;box-shadow:0 10px 26px rgba(15,92,99,.15)}
+.of.dest{border-color:var(--coral)}
+.of .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--coral);color:#fff;font-weight:900;font-size:.78rem;padding:4px 16px;border-radius:999px}
+.of h3{font-size:1.3rem}
+.of p{color:#555;margin-top:4px}
+.of .bn{display:inline-block;margin-top:10px;background:var(--sol);color:#3b2a00;font-weight:800;padding:4px 14px;border-radius:999px;font-size:.85rem}
+.of ul{list-style:none;text-align:left;margin:14px auto 0;max-width:320px;font-size:.95rem}
+.of li:before{content:"✓ ";color:var(--teal);font-weight:900}
+/* 6 garantia */
+.gar{background:var(--teal);color:#fff}
+.gar h2{color:#fff}
+.gar .box{max-width:720px;margin:0 auto;display:grid;gap:14px;text-align:center;justify-items:center}
+.seal{width:104px;height:104px;border-radius:50%;background:var(--sol);color:#3b2a00;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1;border:4px dashed #3b2a00}
+.seal b{font-size:2.3rem}.seal span{font-size:.72rem}
+/* 7 faq */
+details{background:#fff;border-radius:14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.06);overflow:hidden}
+summary{cursor:pointer;font-weight:800;color:var(--teal);padding:16px 44px 16px 16px;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:1.5rem;color:var(--coral)}
+details[open] summary:after{content:"–"}
+details p{padding:0 16px 16px;color:#444}
+.faq{max-width:760px;margin:0 auto}
+/* 8-9 cards */
+.cards{display:grid;gap:14px}
+.card{background:#fff;border-radius:var(--r);padding:20px;box-shadow:0 3px 12px rgba(15,92,99,.08)}
+.card .ic{font-size:1.8rem}
+.card p{margin-top:6px;color:#555}
+.img-r{border-radius:var(--r);margin:0 auto 22px;max-width:520px;width:100%;aspect-ratio:1/1;object-fit:cover}
+/* 10 */
+.lista{list-style:none;max-width:560px;margin:0 auto;display:grid;gap:10px}
+.lista li{background:#fff;border-radius:12px;padding:12px 14px;font-weight:700;color:var(--teal);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.mini{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.mini span{background:var(--soft);padding:6px 12px;border-radius:999px;font-size:.85rem;font-weight:700;color:var(--teal)}
+/* 11 timeline */
+.tl{display:grid;gap:16px}
+.step{background:#fff;border-radius:var(--r);padding:20px;border-left:8px solid var(--coral);box-shadow:0 3px 12px rgba(0,0,0,.06)}
+.step .tag{display:inline-block;background:var(--teal);color:#fff;font-weight:800;font-size:.8rem;padding:3px 12px;border-radius:999px;margin-bottom:6px}
+.step ul{margin:8px 0 0 18px;color:#444}
+/* 13 tabela */
+table{width:100%;max-width:760px;margin:0 auto;border-collapse:separate;border-spacing:0;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.08);font-size:.92rem}
+th,td{padding:12px 8px;text-align:center;border-bottom:1px solid #f1e6d4}
+th{background:var(--teal);color:#fff;font-size:.9rem}
+th:nth-child(2){background:var(--coral)}
+td:first-child,th:first-child{text-align:left;padding-left:14px;font-weight:600}
+.ok{color:#1e9c55;font-weight:900;font-size:1.2rem}.no{color:#c0392b;font-weight:900;font-size:1.2rem}
+/* 14 */
+.final{background:var(--teal);color:#fff;text-align:center}
+.final h2{color:#fff}
+.final .preco b{color:var(--sol)}.final .preco s{color:#bcd}.final .preco small{background:var(--coral)}
+.final .mini span{background:rgba(255,255,255,.14);color:#fff}
+footer{background:var(--teal2);color:#cfe3e4;font-size:.78rem;text-align:center;padding:24px 18px}
+footer a{color:#fff}
+/* sticky */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.18);padding:10px 14px;display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .25s}
+.sticky.on{transform:none}
+.sticky .pr{line-height:1.1;font-size:.78rem;color:#777}
+.sticky .pr b{display:block;font-size:1.25rem;color:var(--teal)}
+.sticky .btn{margin:0;flex:1;padding:13px 10px;font-size:.92rem;box-shadow:0 4px 0 var(--coral2)}
+@media(min-width:760px){
+ body{font-size:18px;padding-bottom:0}
+ h1{font-size:2.5rem}h2{font-size:2.05rem}section{padding:64px 24px}
+ .hero .grid{grid-template-columns:1.05fr 1fr;align-items:center;gap:40px}
+ .hero h1,.hero .lead,.rate{text-align:left}
+ .hero .btn{margin-left:0}.hero .preco{text-align:left}
+ .car img{flex:0 0 70%}
+ .bonus-grid{grid-template-columns:repeat(5,1fr)}
+ .dep-grid,.cards,.tl{grid-template-columns:repeat(3,1fr)}
+ .ofertas.dois{grid-template-columns:1fr 1fr}
+ th,td{padding:14px 12px;font-size:1rem}
+ .sticky{display:none}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+ .two .img-r{margin:0}
+}
+.car img.foto{aspect-ratio:16/9;object-fit:cover;align-self:center}
+.img-r.foto-larga{aspect-ratio:16/9}
+</style>
+</head>
+<body>
+
+<!-- 1. FAIXA: FAMÍLIAS + PROMOÇÃO -->
+<div class="topbar">⭐ Mais de 10 mil famílias já usam</div>
+<div class="promo" aria-label="Promoção"><div class="trk"><span>🎁 Oferta de fim de ano: economize <b class="js-desconto">71%</b> hoje</span><span>📲 Acesso imediato por e-mail</span><span>🎁 Oferta de fim de ano: economize <b class="js-desconto">71%</b> hoje</span><span>📲 Acesso imediato por e-mail</span></div></div>
+<header class="brand">Desafio Foco Kids</header>
+
+<!-- 2. HERO -->
+<section class="hero" id="topo"><div class="wrap grid">
+ <div class="car" aria-label="Galeria de imagens">
+  <img src="images/capa-principal.jpg" alt="Capa do Desafio Foco Kids" width="800" height="1067">
+  <img src="images/mockup-pdf.jpg" alt="Mockup do PDF Desafio Foco Kids" width="1200" height="1200">
+  <img src="images/mockup-pdf-bonus.jpg" alt="Desafio Foco Kids com os 14 bônus" width="1200" height="1500">
+  <img class="foto" src="images/heroi-familia.jpg" alt="Família colorindo atividades juntas na mesa" width="1200" height="675" loading="lazy">
+  <img class="foto" src="images/heroi-crianca-concentrada.jpg" alt="Criança concentrada resolvendo um labirinto" width="1200" height="675" loading="lazy">
+ </div>
+ <div>
+  <h1>Ajude seu filho a focar, terminar o que começa e deixar a lição de casa mais calma</h1>
+  <p class="lead">Atividades <b>sem tela</b> que treinam foco, memória, atenção e raciocínio, em só <b>10 minutos por dia</b>.</p>
+  <ul class="pts">
+   <li><b>100+ atividades</b> para imprimir e fazer junto</li>
+   <li><b>De 3 a 14 anos</b>, passo a passo</li>
+   <li><b>Sem preparo:</b> abre, imprime e começa em minutos</li>
+  </ul>
+  <p class="rate"><span class="stars" aria-label="5 estrelas">★★★★★</span> Amado por mais de 10 mil pais e professores</p>
+  <div class="preco">De <s class="js-ancora">R$97</s> por <b class="js-preco">R$27,90</b><small class="js-desconto-tag">Economize <span class="js-desconto">71%</span></small></div>
+  <a class="btn js-comprar pulse" href="https://pay.kiwify.com.br/sQfso9k">Quero o Desafio Foco Kids</a>
+ </div>
+</div></section>
+
+<!-- 3. 14 BÔNUS -->
+<section class="bg2" id="bonus"><div class="wrap">
+ <h2>14 bônus grátis incluídos</h2>
+ <p class="sub">Além das 100+ atividades, você leva estes 14 materiais de presente para completar a rotina do seu filho.</p>
+ <!-- Capas dos bônus: MoriArt (PT-BR) -->
+ <div class="bonus-grid">
+<figure class="bonus"><span class="gratis">GRÁTIS</span><img src="images/bonus-01.jpg" alt="Bônus: Mindfulness Diário Infantil" loading="lazy" width="800" height="1067"><figcaption>Mindfulness Diário Infantil</figcaption></figure>
+<figure class="bonus"><span class="gratis">GRÁTIS</span><img src="images/bonus-02.jpg" alt="Bônus: Como Lidar com a Raiva" loading="lazy" width="800" height="1067"><figcaption>Como Lidar com a Raiva</figcaption></figure>
+<figure class="bonus"><span class="gratis">GRÁTIS</span><img src="images/bonus-03.jpg" alt="Bônus: Agenda Diária Infantil" loading="lazy" width="800" height="1067"><figcaption>Agenda Diária Infantil</figcaption></figure>
+<figure class="bonus"><span class="gratis">GRÁTIS</span><img src="images/bonus-04.jpg" alt="Bônus: Diário de Oração" loading="lazy" width="800" height="1067"><figcaption>Diário de Oração</figcaption></figure>
+<figure class="bonus"><span class="gratis">GRÁTIS</span><img src="images/bonus-05.jpg" alt="Bônus: Atividades de Natal" loading="lazy" width="800" height="1067"><figcaption>Atividades de Natal</figcaption></figure>
+<figure class="bonus"><span class="gratis">GRÁTIS</span><img src="images/bonus-06.jpg" alt="Bônus: Livro de Recortar e Colar" loading="lazy" width="800" height="1067"><figcaption>Livro de Recortar e Colar</figcaption></figure>
+<figure class="bonus"><span class="gratis">GRÁTIS</span><img src="images/bonus-07.jpg" alt="Bônus: Atividades do Espaço" loading="lazy" width="800" height="1067"><figcaption>Atividades do Espaço</figcaption></figure>
+<figure class="bonus"><span class="gratis">GRÁTIS</span><img src="images/bonus-08.jpg" alt="Bônus: Fichas de Padrões" loading="lazy" width="800" height="1067"><figcaption>Fichas de Padrões</figcaption></figure>
+<figure class="bonus"><span class="gratis">GRÁTIS</span><img src="images/bonus-09.jpg" alt="Bônus: Diário de Escrita" loading="lazy" width="800" height="1067"><figcaption>Diário de Escrita</figcaption></figure>
+<figure class="bonus"><span class="gratis">GRÁTIS</span><img src="images/bonus-10.jpg" alt="Bônus: Diário da Gratidão" loading="lazy" width="800" height="1067"><figcaption>Diário da Gratidão</figcaption></figure>
+<figure class="bonus"><span class="gratis">GRÁTIS</span><img src="images/bonus-11.jpg" alt="Bônus: Diário de Leitura" loading="lazy" width="800" height="1067"><figcaption>Diário de Leitura</figcaption></figure>
+<figure class="bonus"><span class="gratis">GRÁTIS</span><img src="images/bonus-12.jpg" alt="Bônus: Atividades que Estimulam o Cérebro" loading="lazy" width="800" height="1067"><figcaption>Atividades que Estimulam o Cérebro</figcaption></figure>
+<figure class="bonus"><span class="gratis">GRÁTIS</span><img src="images/bonus-13.jpg" alt="Bônus: Caça ao Tesouro na Natureza" loading="lazy" width="800" height="1067"><figcaption>Caça ao Tesouro na Natureza</figcaption></figure>
+<figure class="bonus"><span class="gratis">GRÁTIS</span><img src="images/bonus-14.jpg" alt="Bônus: Livro de Colorir da Gentileza" loading="lazy" width="800" height="1067"><figcaption>Livro de Colorir da Gentileza</figcaption></figure>
+ </div>
+ <a class="btn js-comprar" href="https://pay.kiwify.com.br/sQfso9k">Quero meus 14 bônus grátis</a>
+</div></section>
+
+<!-- 4. DEPOIMENTOS (1) -->
+<section id="historias"><div class="wrap">
+ <h2>Histórias reais de pais</h2>
+ <p class="sub">Veja como é a rotina em casa.</p>
+ <div class="dep-grid">
+  <!-- DEPOIMENTO PROVISÓRIO -->
+  <div class="dep"><span class="stars" aria-label="5 estrelas">★★★★★</span><q>“Ela saiu da frustração e passou a terminar tudo com um sorriso.”</q><div class="who"><div class="av">MS</div><div><b>Mariana S.</b><small>Mãe da Alice, 6 anos</small></div></div></div>
+  <!-- DEPOIMENTO PROVISÓRIO -->
+  <div class="dep"><span class="stars" aria-label="5 estrelas">★★★★★</span><q>“Agora ele mesmo pede para fazer as atividades todos os dias.”</q><div class="who"><div class="av">RP</div><div><b>Rafael P.</b><small>Pai do Davi, 7 anos</small></div></div></div>
+  <!-- DEPOIMENTO PROVISÓRIO -->
+  <div class="dep"><span class="stars" aria-label="5 estrelas">★★★★★</span><q>“Mais calmo, mais confiante e orgulhoso do que consegue fazer.”</q><div class="who"><div class="av">CO</div><div><b>Camila O.</b><small>Mãe do Enzo, 9 anos</small></div></div></div>
+ </div>
+ <p class="aviso">Experiências individuais. Os resultados variam de criança para criança.</p>
+</div></section>
+
+<!-- 5. ESCOLHA DO KIT -->
+<section class="bg2" id="oferta"><div class="wrap">
+ <h2>Escolha sua oferta</h2>
+ <p class="sub">Acesso imediato por e-mail · pagamento único</p>
+ <div class="ofertas" id="ofertas">
+  <div class="of"><h3>Desafio Foco Kids</h3><p>100+ atividades sem tela para imprimir</p>
+   <div class="preco">De <s class="js-ancora">R$97</s> por <b class="js-preco">R$27,90</b></div>
+   <span class="bn">+14 bônus grátis incluídos</span>
+   <ul><li>Foco, memória, lógica e coordenação</li><li>De 3 a 14 anos</li><li>Sem preparo, 100% sem tela</li></ul>
+   <a class="btn js-comprar" href="https://pay.kiwify.com.br/sQfso9k">Quero começar agora</a>
+  </div>
+ </div>
+ <p class="aviso tem-garantia">🔒 Compra segura · Garantia de <span class="js-garantia-dias">7</span> dias</p>
+</div></section>
+
+<!-- 6. GARANTIA -->
+<!-- GARANTIA: apague esta section e as menções .js-garantia/.tem-garantia se não houver garantia -->
+<section class="gar tem-garantia" id="garantia"><div class="wrap"><div class="box">
+ <div class="seal"><b class="js-garantia-dias">7</b><span>DIAS DE<br>GARANTIA</span></div>
+ <h2>Garantia de <span class="js-garantia-dias">7</span> dias</h2>
+ <p>Experimente sem risco. Se você não ficar satisfeito em até <b><span class="js-garantia-dias">7</span> dias</b> após a compra, é só enviar um e-mail para <b class="js-email-suporte">sarahprintes00@gmail.com</b><!-- e-mail provisório --> e devolvemos todo o seu dinheiro, sem burocracia.</p>
+</div></div></section>
+
+<!-- 7. FAQ -->
+<section id="faq"><div class="wrap faq">
+ <h2>Suas dúvidas, respondidas</h2>
+ <p class="sub">&nbsp;</p>
+ <details><summary>O que faz o Desafio Foco Kids ser diferente?</summary><p>Ele se baseia em princípios Montessori: atividades práticas, passo a passo, em que a criança aprende no próprio ritmo. É um programa organizado, sem tela, com cerca de 10 minutos por dia, no lugar de folhinhas soltas ou mais tempo de celular.</p></details>
+ <details><summary>Serve para a idade do meu filho?</summary><p>O material foi feito para crianças de 3 a 14 anos. As atividades são progressivas: comece pelas mais fáceis e avance quando seu filho se sentir pronto.</p></details>
+ <details><summary>Como eu uso?</summary><p>Escolha uma atividade, imprima e sentem juntos por uns 10 minutos. Não precisa de preparo e você pode repetir cada atividade quantas vezes quiser.</p></details>
+ <details><summary>Preciso de impressora?</summary><p>Os arquivos são PDFs feitos para imprimir. Você pode imprimir em casa ou em uma gráfica e reutilizar quantas vezes quiser.</p></details>
+ <details><summary>Como eu recebo?</summary><p>O acesso é imediato por e-mail logo após a confirmação do pagamento. É um produto digital: nada é enviado fisicamente.</p></details>
+ <details class="tem-garantia"><summary>Como funciona a garantia de <span class="js-garantia-dias">7</span> dias?</summary><p>Envie um e-mail para <span class="js-email-suporte">sarahprintes00@gmail.com</span> em até <span class="js-garantia-dias">7</span> dias após a compra e devolvemos o valor integral, sem complicação.</p></details>
+ <details><summary>Posso usar com mais de um filho?</summary><p>Pode. Você compra uma vez e usa com todos os seus filhos.</p></details>
+</div></section>
+
+<!-- 8. BENEFÍCIOS -->
+<section class="bg2" id="beneficios"><div class="wrap">
+ <h2>Imagine o que seu filho pode conquistar</h2>
+ <p class="sub">Pense na hora da lição de casa com menos resistência: uma criança que senta, se mantém na tarefa e sente orgulho quando termina. O Desafio Foco Kids transforma isso em uma rotina simples de 10 minutos, com atividades curtas e guiadas.</p>
+ <div class="cards">
+  <div class="card"><div class="ic">🎯</div><h3>Constrói foco passo a passo</h3><p>Atividades curtas e claras ajudam a criança a aprender a ficar com uma tarefa até o fim.</p></div>
+  <div class="card"><div class="ic">📵</div><h3>Sem tela e fácil de começar</h3><p>Abra o arquivo, escolha uma atividade e comecem juntos em poucos minutos.</p></div>
+  <div class="card"><div class="ic">🌟</div><h3>Orgulho de cada conquista</h3><p>Pequenas vitórias diárias fazem seu filho querer tentar de novo em vez de desistir.</p></div>
+ </div>
+</div></section>
+
+<!-- 9. POR QUE FUNCIONA -->
+<section id="porque"><div class="wrap two">
+ <img class="img-r foto-larga" src="images/heroi-familia.jpg" alt="Pais e filho fazendo atividades juntos na mesa" loading="lazy" width="1200" height="675">
+ <div>
+  <h2 style="text-align:left">Por que ajuda seu filho a focar</h2>
+  <div class="cards" style="grid-template-columns:1fr;margin-top:16px">
+   <div class="card"><h3>Atividades curtas, passo a passo</h3><p>Cada atividade é pequena e clara, então a criança tem vitórias rápidas e pratica ficar na tarefa.</p></div>
+   <div class="card"><h3>Baseado em princípios Montessori</h3><p>Atividades práticas em que a criança aprende no próprio ritmo: foco com cara de brincadeira, não de pressão.</p></div>
+   <div class="card"><h3>Pronto em minutos, sem preparo</h3><p>Abra, imprima e sentem juntos por cerca de 10 minutos. Sem planejamento e sem telas.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- 10. TUDO QUE VOCÊ RECEBE -->
+<section class="bg2" id="recebe"><div class="wrap">
+ <h2>Tudo que seu filho recebe</h2>
+ <img class="img-r" src="images/mockup-pdf-bonus.jpg" alt="Desafio Foco Kids e os 14 bônus" loading="lazy" width="1200" height="1500" style="aspect-ratio:4/5">
+ <p class="sub">Mais de 100 atividades incluídas:</p>
+ <ul class="lista">
+  <li>📘 Atividades de Foco e Atenção</li><li>📗 Atividades para Construir a Memória</li><li>📙 Formas e Padrões</li><li>📕 Sequências Lógicas</li><li>📒 Traçado e Coordenação Motora Fina</li><li>📓 Cores e Combinações</li><li>🖐️ Coordenação Olho-Mão</li><li>🌀 100% Atividades Sem Tela</li><li>✨ + 14 bônus grátis incluídos</li>
+ </ul>
+ <div class="mini"><span>Acesso imediato por e-mail</span><span>Passo a passo</span><span>Produto digital, nada é enviado</span></div>
+ <a class="btn js-comprar" href="https://pay.kiwify.com.br/sQfso9k">Quero o Desafio Foco Kids</a>
+</div></section>
+
+<!-- 11. O QUE ESPERAR -->
+<section id="esperar"><div class="wrap">
+ <h2>O que esperar do Desafio</h2>
+ <p class="sub">Uma rotina simples, um pequeno passo de cada vez.</p>
+ <div class="tl">
+  <div class="step"><span class="tag">1º dia</span><h3>Fácil de começar</h3><p>Você recebe o acesso na hora, escolhe uma atividade e senta com seu filho. Sem preparo e sem telas.</p><ul><li>Acesso imediato às atividades</li><li>Sem preparo, sem telas</li><li>Atividades para 3 a 14 anos</li></ul></div>
+  <div class="step"><span class="tag">1ª semana</span><h3>Crie a rotina</h3><p>Uma sessão diária de cerca de 10 minutos faz a hora da atividade ficar familiar e tranquila.</p><ul><li>Mesmo horário, uns 10 minutos</li><li>Comece pelas mais fáceis</li><li>Mantenha leve e divertido</li></ul></div>
+  <div class="step"><span class="tag">4 semanas</span><h3>Note a mudança</h3><p>Olhem juntos o quanto seu filho evoluiu e sigam com novas atividades.</p><ul><li>Fica um pouco mais na tarefa</li><li>Tenta de novo em vez de desistir</li><li>Sente orgulho do que fez</li></ul></div>
+ </div>
+ <p class="aviso">Rotina sugerida. Os resultados variam de criança para criança.</p>
+</div></section>
+
+<!-- 12. DEPOIMENTOS (2) -->
+<section class="bg2" id="pais"><div class="wrap">
+ <h2>O que os pais estão dizendo</h2>
+ <p class="sub"><span class="stars" aria-label="5 estrelas">★★★★★</span> Amado por mais de 10 mil pais</p>
+ <div class="dep-grid">
+  <!-- DEPOIMENTO PROVISÓRIO -->
+  <div class="dep"><div class="t">Do desespero ao sorriso</div><q>“A melhor compra que fiz pela minha filha. Antes ela travava e chorava na lição; agora termina as atividades toda animada.”</q><div class="who"><div class="av">LM</div><div><b>Luciana M.</b><small>Mãe da Sofia, 8 anos</small></div></div></div>
+  <!-- DEPOIMENTO PROVISÓRIO -->
+  <div class="dep"><div class="t">Ele mesmo pede para fazer</div><q>“Meu filho tinha muita dificuldade de se concentrar. Hoje ele pede as atividades todo dia, nunca o vi tão motivado.”</q><div class="who"><div class="av">TS</div><div><b>Thiago S.</b><small>Pai do Miguel, 5 anos</small></div></div></div>
+  <!-- DEPOIMENTO PROVISÓRIO -->
+  <div class="dep"><div class="t">Terminando tudo sozinho</div><q>“Depois de mais ou menos uma semana de 10 minutos depois da escola, ele passou a terminar sozinho. Está mais calmo e confiante.”</q><div class="who"><div class="av">EA</div><div><b>Elaine A.</b><small>Mãe do Pedro, 10 anos</small></div></div></div>
+ </div>
+ <p class="aviso">Experiências individuais. Os resultados variam de criança para criança.</p>
+</div></section>
+
+<!-- 13. NÓS CONTRA OS OUTROS -->
+<section id="comparar"><div class="wrap">
+ <h2>Por que o Desafio Foco Kids?</h2>
+ <p class="sub">Desafio Foco Kids x outros métodos</p>
+ <table>
+  <thead><tr><th>&nbsp;</th><th>Desafio Foco Kids</th><th>Outros</th></tr></thead>
+  <tbody>
+   <tr><td>Feito para foco e atenção</td><td class="ok">✓</td><td class="no">✗</td></tr>
+   <tr><td>Trilha de 4 semanas, passo a passo</td><td class="ok">✓</td><td class="no">✗</td></tr>
+   <tr><td>Sem preparo, tudo em um só lugar</td><td class="ok">✓</td><td class="no">✗</td></tr>
+   <tr><td>De 3 a 14 anos em um só programa</td><td class="ok">✓</td><td class="no">✗</td></tr>
+   <tr><td>Bônus grátis incluídos</td><td class="ok">✓</td><td class="no">✗</td></tr>
+  </tbody>
+ </table>
+</div></section>
+
+<!-- 14. CTA FINAL -->
+<section class="final" id="final"><div class="wrap">
+ <h2>Comece hoje o Desafio Foco Kids</h2>
+ <div class="mini"><span>⏱️ 10 minutos por dia</span><span>❤️ Amado por mais de 10 mil pais</span><span>📵 Sem preparo, 100% sem tela</span></div>
+ <div class="preco">De <s class="js-ancora">R$97</s> por <b class="js-preco">R$27,90</b><small>Oferta de fim de ano + 14 bônus grátis</small></div>
+ <a class="btn js-comprar pulse" href="https://pay.kiwify.com.br/sQfso9k">Quero o Desafio Foco Kids</a>
+ <p class="aviso" style="color:#cfe3e4">Acesso imediato por e-mail<span class="tem-garantia"> · Garantia de <span class="js-garantia-dias">7</span> dias</span></p>
+</div></section>
+<footer>
+ <p>© 2026 Desafio Foco Kids. Todos os direitos reservados.</p>
+ <p style="margin-top:8px">Este produto é um material educativo e não substitui a orientação de um médico ou especialista; não é tratamento.</p>
+ <p style="margin-top:8px"><a href="termos/">Termos de uso</a> · <a href="privacidade/">Política de privacidade</a></p>
+ <p style="margin-top:8px">Este site não é afiliado ao Facebook nem ao Meta.</p>
+</footer>
+
+<!-- BOTÃO FIXO (mobile) -->
+<div class="sticky" id="sticky"><div class="pr"><s class="js-ancora">R$97</s><b class="js-preco">R$27,90</b></div><a class="btn js-comprar" href="https://pay.kiwify.com.br/sQfso9k">Quero começar agora</a></div>
+
+<script>
+(function(){
+ function $all(s){return Array.prototype.slice.call(document.querySelectorAll(s));}
+ function num(t){return parseFloat(String(t).replace(/[^\d,.]/g,'').replace('.','').replace(',','.'));}
+ // textos
+ $all('.js-preco').forEach(function(e){e.textContent=PRECO;});
+ $all('.js-ancora').forEach(function(e){e.textContent=ANCORA;});
+ $all('.js-email-suporte').forEach(function(e){e.textContent=EMAIL_SUPORTE;});
+ var a=num(ANCORA);
+ if(a>PRECO_VALOR){var d=Math.round((1-PRECO_VALOR/a)*100)+'%';$all('.js-desconto').forEach(function(e){e.textContent=d;});}
+ else{$all('.js-desconto-tag').forEach(function(e){e.style.display='none';});}
+ if(!GARANTIA_DIAS){$all('.tem-garantia').forEach(function(e){e.parentNode.removeChild(e);});}
+ else{$all('.js-garantia-dias').forEach(function(e){e.textContent=GARANTIA_DIAS;});}
+ // ofertas
+ var box=document.getElementById('ofertas');
+ if(box&&OFERTAS.length){
+  box.innerHTML='';box.className='ofertas'+(OFERTAS.length>1?' dois':'');
+  OFERTAS.forEach(function(o){
+   var c=document.createElement('div');c.className='of'+(o.destaque?' dest':'');
+   c.innerHTML=(o.destaque?'<span class="badge">MAIS POPULAR</span>':'')+'<h3></h3><p></p><div class="preco">De <s></s> por <b></b></div><span class="bn">+14 bônus grátis incluídos</span><a class="btn js-comprar" href="https://pay.kiwify.com.br/sQfso9k">Quero começar agora</a>';
+   c.querySelector('h3').textContent=o.nome;c.querySelector('p').textContent=o.descricao;
+   c.querySelector('s').textContent=o.ancora;c.querySelector('b').textContent=o.preco;
+   var l=c.querySelector('a');l.setAttribute('data-url',o.url||CHECKOUT_URL);l.setAttribute('data-valor',o.precoValor||PRECO_VALOR);
+   box.appendChild(c);
+  });
+ }
+ // compra
+ document.addEventListener('click',function(ev){
+  var el=ev.target.closest?ev.target.closest('a.js-comprar'):null;if(!el)return;
+  ev.preventDefault();
+  var valor=parseFloat(el.getAttribute('data-valor'))||PRECO_VALOR;
+  var url=el.getAttribute('data-url')||CHECKOUT_URL;
+  try{if(window.fbq)fbq('track','InitiateCheckout',{value:valor,currency:'BRL'});}catch(e){}
+  if(url&&url!=='#'){setTimeout(function(){window.location.href=url;},150);}
+ });
+ // sticky: aparece após o hero, some perto dos blocos de oferta
+ var st=document.getElementById('sticky'),hero=document.getElementById('topo'),of=document.getElementById('oferta'),fin=document.getElementById('final');
+ function upd(){
+  var y=window.innerHeight,h=hero.getBoundingClientRect().bottom,o=of.getBoundingClientRect(),f=fin.getBoundingClientRect();
+  var vis=h<0&&!(o.top<y&&o.bottom>0)&&!(f.top<y&&f.bottom>0);
+  st.classList.toggle('on',vis);
+ }
+ window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+})();
+</script>
+</body>
+</html>

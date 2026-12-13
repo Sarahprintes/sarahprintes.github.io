@@ -1,0 +1,25 @@
+name: decode-images
+on:
+  push:
+    paths:
+      - '**/*.b64'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: decode-images
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode
+        run: |
+          shopt -s globstar nullglob
+          for f in **/*.b64; do base64 -d "$f" > "${f%.b64}"; git rm -q "$f"; done
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "decode images" && git push)
