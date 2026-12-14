@@ -25,7 +25,7 @@ const CONFIG = {
   ancora: '97',              // "De R$97"
   garantiaDias: 7,           // 7 dias de garantia
   checkoutUrl: 'https://pay.kiwify.com.br/B9I1ICF', // checkout Kiwify do Drone (Grotinho, 13/12 21:00)
-  pixelId: '1198281039386162'      // Meta Pixel do Drone (Metinha, 13/12)
+  pixelId: '1536256457938622'      // Meta Pixel Drone para Eventos - BM Patricia printes (Metinha, 14/12)
 };
 </script>
 <script>
@@ -425,7 +425,7 @@ document.querySelectorAll('[data-ancora]').forEach(function(e){e.textContent=CON
 document.querySelectorAll('[data-garantia]').forEach(function(e){e.textContent=CONFIG.garantiaDias});
 /* Repassa UTM, fbclid e src/sck da URL para o checkout. Sem Purchase/InitiateCheckout aqui: o checkout registra. */
 var ckUrl=(function(){try{var u=new URL(CONFIG.checkoutUrl),q=new URLSearchParams(location.search);q.forEach(function(v,k){if(/^(utm_|fbclid$|src$|sck$)/.test(k))u.searchParams.set(k,v);});return u.toString();}catch(e){return CONFIG.checkoutUrl;}})();
-document.querySelectorAll('[data-checkout]').forEach(function(a){a.setAttribute('href',ckUrl);});
+document.querySelectorAll('[data-checkout]').forEach(function(a){a.setAttribute('href',ckUrl);a.addEventListener('click',function(){if(window.fbq)fbq('trackCustom','CliqueCheckout',{value:Number(String(CONFIG.preco).replace(',','.')),currency:'BRL'});});});
 </script>
 </body>
 </html>
