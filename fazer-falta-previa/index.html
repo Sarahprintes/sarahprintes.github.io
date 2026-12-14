@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprenda a Fazer Falta | O guia completo para se escolher, recuperar sua postura e parar de correr atrás</title>
+<meta name="description" content="Guia de 205 páginas com exercícios, roteiros de conversa, planos de 7, 21 e 30 dias e folhas imprimíveis, mais 3 bônus. Para a mulher que quer parar de se anular e se escolher.">
+<meta name="robots" content="noindex">
+<!--
+=====================================================================
+ CONFIG: único lugar para trocar preço, âncora, garantia, checkout e pixel.
+ Tudo na página é preenchido a partir daqui (data-attributes).
+ preco/ancora: R$27,90 com "De R$67" (pedido do Grotinho, 14/12; plano.md).
+ checkoutUrl: PENDENTE. Trocar pelo link da Kiwify quando o Construtor mandar.
+   Enquanto for '#checkout-pendente', os botões não levam a lugar nenhum.
+ pixelId: Meta Pixel 1748081272535603 (Grotinho, 14/12). Vazio = o pixel NÃO carrega.
+   Base Meta (init + PageView) + ViewContent 27.90 BRL. Clique nos botões = evento custom CliqueCheckout.
+   Eventos de checkout e compra NÃO ficam aqui: a Kiwify registra.
+ Caminhos relativos: funciona em vendamais.site/fazer-falta/.
+ Imagens: capas e páginas renderizadas dos PDFs finais (capa ilustrativa gerada por IA).
+=====================================================================
+-->
+<script>
+const CONFIG = {
+  preco: '27,90',                     // à vista, em reais
+  ancora: '67',                       // "De R$67"
+  garantiaDias: 7,                    // 7 dias de garantia
+  checkoutUrl: '#checkout-pendente',  // PENDENTE: link Kiwify do produto
+  pixelId: '1748081272535603'         // Meta Pixel Aprenda a Fazer Falta (Grotinho, 14/12)
+};
+</script>
+<script>
+/* Meta Pixel: código base (init + PageView + ViewContent). Só carrega se CONFIG.pixelId estiver preenchido. */
+if(CONFIG.pixelId){
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', CONFIG.pixelId);fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Aprenda a Fazer Falta',value:Number(String(CONFIG.preco).replace(',','.')),currency:'BRL'});
+}
+</script>
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--vinho:#7a1b3d;--vinho2:#5c1230;--rose:#f3dcd9;--blush:#fbefec;--creme:#fffaf7;--ouro:#b98a5a;--tinta:#2b1a20;--cinza:#6d5a60}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--creme);color:var(--tinta);line-height:1.65;font-size:17px;-webkit-text-size-adjust:100%}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,"DejaVu Serif",serif;line-height:1.15;color:var(--vinho);font-weight:700}
+h2{font-size:2rem;text-align:center;margin-bottom:12px}
+.sub{text-align:center;max-width:660px;margin:0 auto 32px;color:var(--cinza)}
+section{padding:56px 0}
+.eyebrow{color:var(--ouro);font-weight:800;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+.top{background:var(--vinho);color:#fff;text-align:center;font-size:.82rem;font-weight:600;padding:9px 12px;letter-spacing:.02em}
+.btn{display:inline-block;background:var(--vinho);color:#fff;text-decoration:none;font-weight:800;font-size:1.08rem;padding:17px 32px;border-radius:999px;box-shadow:0 6px 0 var(--vinho2);text-align:center;transition:transform .15s}
+.btn:hover{transform:translateY(2px)}
+.btn.full{display:block}
+.mini{font-size:.85rem;color:var(--cinza);margin-top:12px;text-align:center}
+/* hero */
+.hero{background:linear-gradient(160deg,var(--rose) 0,var(--blush) 55%,var(--creme) 100%);padding:40px 0 56px}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:3rem;margin:10px 0 14px}
+.hero h1 em{font-style:italic;color:var(--ouro)}
+.lead{font-size:1.12rem;color:#4a343b;margin-bottom:18px}
+.hcheck{list-style:none;margin:0 0 20px}
+.hcheck li{padding-left:28px;position:relative;margin-bottom:6px}
+.hcheck li:before{content:"✦";position:absolute;left:0;color:var(--ouro)}
+.oferta{background:#fff;border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(122,27,61,.12);max-width:460px}
+.preco{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.preco .de{color:var(--cinza);font-size:1.1rem}
+.preco .por{font-size:2.8rem;font-weight:900;color:var(--vinho);line-height:1}
+.preco .tag{background:var(--rose);color:var(--vinho);font-size:.74rem;font-weight:800;padding:4px 10px;border-radius:999px}
+.avista{font-size:.9rem;color:var(--cinza);margin-bottom:14px}
+.hfoto{display:flex;flex-direction:column;align-items:center}
+.hfoto .cv{width:74%;max-width:330px;border-radius:6px;box-shadow:0 24px 50px rgba(92,18,48,.28);position:relative;z-index:2}
+.hfoto .bs{display:flex;justify-content:center;gap:12px;margin-top:-34px;position:relative;z-index:3;width:86%}
+.hfoto .bs img{width:29%;max-width:112px;border-radius:4px;box-shadow:0 10px 22px rgba(92,18,48,.28)}
+.hfoto .bs img:nth-child(1){transform:rotate(-5deg)}.hfoto .bs img:nth-child(3){transform:rotate(5deg)}
+.nota-ia{font-size:.72rem;color:var(--cinza);text-align:center;margin-top:10px}
+/* prova */
+.fato{background:var(--vinho);color:#fff;text-align:center;padding:26px 0}
+.fato p{max-width:760px;margin:0 auto;font-size:1.1rem}
+.fato b{color:#f3c9a8}
+/* dor */
+.dor{background:#fff}
+.dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:860px;margin:0 auto}
+.dgrid div{background:var(--blush);border-left:4px solid var(--vinho);border-radius:10px;padding:14px 16px;font-size:1rem}
+.dfim{max-width:700px;margin:30px auto 0;text-align:center;font-size:1.12rem}
+.dfim b{color:var(--vinho)}
+/* virada */
+.virada{background:linear-gradient(180deg,var(--creme),var(--blush))}
+.vbox{max-width:760px;margin:0 auto;text-align:center}
+.vbox p{margin-bottom:14px;font-size:1.08rem}
+.quote{font-family:Georgia,serif;font-style:italic;font-size:1.3rem;color:var(--vinho);margin:22px 0;padding:0 10px}
+.honesto{background:#fff;border:1px solid var(--rose);border-radius:16px;padding:20px 22px;margin:26px auto 0;text-align:left;font-size:1rem}
+.honesto b{color:var(--vinho)}
+/* partes */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.parte{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(122,27,61,.08);border-top:4px solid var(--vinho)}
+.parte .n{font-size:.74rem;font-weight:800;color:var(--ouro);letter-spacing:.14em;text-transform:uppercase}
+.parte h3{font-size:1.35rem;margin:4px 0 8px}
+.parte p{font-size:.95rem;color:var(--cinza)}
+.parte ul{list-style:none;margin-top:8px;font-size:.92rem}
+.parte li{padding-left:16px;position:relative;margin-bottom:3px}
+.parte li:before{content:"·";position:absolute;left:4px;color:var(--vinho);font-weight:900}
+/* galeria */
+.gal{background:var(--blush)}
+.gscroll{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 18px;max-width:1100px;margin:0 auto;-webkit-overflow-scrolling:touch}
+.gscroll figure{flex:0 0 auto;width:250px;scroll-snap-align:center;background:#fff;border-radius:10px;padding:8px;box-shadow:0 6px 18px rgba(92,18,48,.12)}
+.gscroll figcaption{font-size:.84rem;text-align:center;color:var(--cinza);padding:8px 4px 2px}
+.gdica{text-align:center;font-size:.84rem;color:var(--cinza)}
+/* roteiro */
+.rot{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.rot h2{text-align:left}
+.rbox{background:#fff;border-radius:18px;padding:22px;box-shadow:0 6px 22px rgba(122,27,61,.1)}
+.rbox .tag{display:inline-block;background:var(--vinho);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.12em;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.rbox p{font-family:Georgia,serif;font-style:italic;color:var(--vinho2);margin-bottom:10px}
+.rbox small{color:var(--cinza)}
+/* planos */
+.planos{background:#fff}
+.pl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:900px;margin:0 auto}
+.pl div{text-align:center;background:var(--blush);border-radius:16px;padding:22px 16px}
+.pl .d{font-family:Georgia,serif;font-size:2.8rem;font-weight:700;color:var(--vinho);line-height:1}
+.pl .u{font-size:.74rem;font-weight:800;letter-spacing:.14em;color:var(--ouro);text-transform:uppercase}
+.pl h3{font-size:1.2rem;margin:8px 0 4px}
+.pl p{font-size:.92rem;color:var(--cinza)}
+.folhas{max-width:860px;margin:28px auto 0;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.chips span{background:#fff;border:1px solid var(--rose);color:var(--vinho2);font-size:.84rem;padding:5px 12px;border-radius:999px}
+/* bonus */
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bonus{background:#fff;border-radius:18px;padding:18px;text-align:center;box-shadow:0 6px 20px rgba(122,27,61,.1)}
+.bonus img{width:150px;margin:0 auto 14px;border-radius:4px;box-shadow:0 10px 22px rgba(92,18,48,.22)}
+.bonus .t{font-size:.72rem;font-weight:800;letter-spacing:.16em;color:var(--ouro);text-transform:uppercase}
+.bonus h3{font-size:1.35rem;margin:4px 0 8px}
+.bonus p{font-size:.93rem;color:var(--cinza)}
+.bonus .pg{display:inline-block;margin-top:8px;font-size:.78rem;background:var(--rose);color:var(--vinho);font-weight:700;padding:3px 10px;border-radius:999px}
+/* para quem */
+.pq{background:#fff}
+.pqg{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin:0 auto}
+.pqg>div{border-radius:16px;padding:22px}
+.sim{background:var(--blush)}.nao{background:#f6f1ef;border:1px dashed #cdb8b4}
+.pqg h3{font-size:1.35rem;margin-bottom:10px}
+.pqg ul{list-style:none}.pqg li{padding-left:24px;position:relative;margin-bottom:8px;font-size:.98rem}
+.sim li:before{content:"✓";position:absolute;left:0;color:var(--vinho);font-weight:900}
+.nao li:before{content:"–";position:absolute;left:4px;color:var(--cinza);font-weight:900}
+/* oferta */
+.meio{background:linear-gradient(160deg,var(--vinho2),var(--vinho));color:#fff}
+.meio h2{color:#fff}.meio .sub{color:#f0d6d6}
+.card{background:#fff;color:var(--tinta);max-width:520px;margin:0 auto;border-radius:22px;padding:26px 24px;box-shadow:0 18px 44px rgba(0,0,0,.25)}
+.card .preco{justify-content:center}
+.card ul{list-style:none;margin:14px 0 18px;text-align:left}
+.card li{padding:7px 0 7px 28px;position:relative;border-bottom:1px solid #f3e8e5;font-size:.97rem}
+.card li:before{content:"✓";position:absolute;left:2px;color:var(--vinho);font-weight:900}
+.card li:last-child{border:none}
+/* garantia */
+.gar{max-width:720px;margin:0 auto;text-align:center;background:var(--blush);border:2px solid var(--rose);border-radius:20px;padding:30px 24px}
+.selo{width:84px;height:84px;border-radius:50%;background:var(--vinho);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 14px;font-family:Georgia,serif;line-height:1}
+.selo b{font-size:2.2rem}.selo span{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.gar h2{margin-bottom:8px}
+/* carta */
+.carta{background:#fff}
+.cartabox{max-width:700px;margin:0 auto;font-family:Georgia,serif;font-size:1.12rem;line-height:1.8;color:#3d2a31}
+.cartabox p{margin-bottom:14px}
+.cartabox .ass{font-style:italic;color:var(--vinho);margin-top:6px}
+.cartabox .src{font-family:system-ui,sans-serif;font-size:.8rem;color:var(--cinza);margin-top:18px}
+/* faq */
+details{background:#fff;border:1px solid var(--rose);border-radius:12px;padding:15px 18px;margin:0 auto 10px;max-width:760px}
+summary{cursor:pointer;font-weight:700;color:var(--vinho)}
+details p{margin-top:10px;color:#4a343b;font-size:.97rem}
+/* final */
+.final{background:var(--blush);text-align:center}
+.final .card{border:1px solid var(--rose);box-shadow:0 10px 30px rgba(122,27,61,.12)}
+footer{background:#2b1a20;color:#d8c4c8;font-size:.82rem;text-align:center;padding:30px 18px}
+footer p{max-width:720px;margin:0 auto 8px}
+footer a{color:#fff}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.15);padding:10px 14px;display:none;z-index:50;align-items:center;gap:12px}
+.sticky .p{flex:1;line-height:1.15}.sticky .p s{font-size:.8rem;color:var(--cinza)}.sticky .p b{display:block;font-size:1.3rem;color:var(--vinho)}
+.sticky .btn{padding:13px 20px;font-size:1rem;box-shadow:0 4px 0 var(--vinho2)}
+@media(max-width:820px){
+ body{font-size:16.5px}
+ section{padding:42px 0}
+ h2{font-size:1.7rem}
+ .hgrid{grid-template-columns:1fr;gap:26px}
+ .hero{padding:26px 0 40px}
+ .hero h1{font-size:2.25rem}
+ .hcol{order:-1}
+ .hfoto .cv{width:60%;max-width:230px}
+ .oferta{max-width:none}
+ .preco .por{font-size:2.5rem}
+ .dgrid,.pgrid,.pl,.bgrid,.pqg,.rot{grid-template-columns:1fr}
+ .rot h2{text-align:center}
+ .sticky.on{display:flex}
+ body{padding-bottom:0}
+}</style>
+</head>
+<body>
+
+<!-- BLOCO 1: barra do topo -->
+<div class="top">Guia digital em PDF · pagamento único por cartão ou Pix · <span data-garantia>7</span> dias de garantia</div>
+
+<!-- BLOCO 2: HERO -->
+<header class="hero"><div class="wrap hgrid">
+ <div>
+  <p class="eyebrow">Guia completo · 205 páginas + 3 bônus</p>
+  <h1>Aprenda a <em>Fazer Falta</em></h1>
+  <p class="lead"><b>O guia completo para se escolher, recuperar sua postura e parar de correr atrás.</b> Para a mulher que cansou de caber em lugares pequenos e quer voltar a ocupar o próprio lugar.</p>
+  <ul class="hcheck">
+   <li>Entenda de onde vem a vontade de correr atrás, sem culpa</li>
+   <li>Roteiros prontos para dizer o que sente com calma e firmeza</li>
+   <li>Planos de 7, 21 e 30 dias, um passo de cada vez</li>
+  </ul>
+  <div class="oferta">
+   <div class="preco"><span class="de">De <s>R$<span data-ancora>67</span></s></span><span class="por">por R$<span data-preco>27,90</span></span><span class="tag">Pagamento único</span></div>
+   <p class="avista">Pagamento por cartão ou Pix. Acesso pelo e-mail da Kiwify depois da confirmação do pagamento.</p>
+   <a class="btn full" href="#checkout-pendente" data-checkout>Quero me escolher</a>
+   <p class="mini">🔒 Compra segura · <span data-garantia>7</span> dias de garantia</p>
+  </div>
+ </div>
+ <div class="hcol">
+  <div class="hfoto">
+   <img class="cv" src="images/capa-guia.webp" alt="Capa do guia Aprenda a Fazer Falta" width="640" height="904">
+   <div class="bs">
+    <img src="images/capa-bonus-1.webp" alt="Capa do bônus Checklist Eu Me Escolho" width="420" height="593">
+    <img src="images/capa-bonus-2.webp" alt="Capa do bônus Mural de Frases" width="420" height="593">
+    <img src="images/capa-bonus-3.webp" alt="Capa do bônus Guia SOS" width="420" height="593">
+   </div>
+  </div>
+  <p class="nota-ia">Capas com imagem ilustrativa gerada por IA.</p>
+ </div>
+</div></header>
+
+<!-- BLOCO 3: fato de vendas anterior -->
+<div class="fato"><div class="wrap"><p>A primeira versão deste guia já passou de <b>2.300 vendas</b>. Agora ele volta <b>maior, reescrito e com exercícios, roteiros e planos de ação</b>.</p></div></div>
+
+<!-- BLOCO 4: DOR -->
+<section class="dor"><div class="wrap">
+ <h2>Talvez você se reconheça aqui</h2>
+ <p class="sub">Sem julgamento. Muitas mulheres passaram (ou passam) por isso.</p>
+ <div class="dgrid">
+  <div>Você fica olhando o celular, esperando uma mensagem que não vem.</div>
+  <div>Relê conversas inteiras tentando descobrir onde errou.</div>
+  <div>Explica, justifica e prova o seu valor, e mesmo assim parece pouco.</div>
+  <div>É sempre a que entende, se adapta, espera e dá o primeiro passo.</div>
+  <div>Engole o próprio incômodo para manter a paz.</div>
+  <div>Tem medo de ser esquecida e, por isso, aceita menos do que merece.</div>
+ </div>
+ <p class="dfim">Não há nada de errado com a sua capacidade de amar. <b>O problema começa quando tudo vai para fora e nada volta para dentro.</b></p>
+</div></section>
+
+<!-- BLOCO 5: VIRADA -->
+<section class="virada"><div class="wrap vbox">
+ <p class="eyebrow">Uma outra forma de ver</p>
+ <h2>Fazer falta não é sumir, nem punir ninguém</h2>
+ <p>Não é o caminho da frieza, do sumiço calculado ou do orgulho que finge não sentir. É o caminho da <b>inteireza</b>: estar presente sem se apagar, amar sem implorar, se afastar quando for preciso sem precisar castigar.</p>
+ <p class="quote">“…uma vida em que você faz falta, antes de tudo, para si mesma.”</p>
+ <div class="honesto"><p><b>Uma combinação honesta.</b> Ninguém controla o sentimento de outra pessoa, e este guia não promete que alguém vai mudar, procurar você ou se arrepender. O que ele propõe está nas suas mãos: parar de se anular, recuperar a sua postura e construir uma vida em que você se sente em casa dentro de si.</p></div>
+</div></section>
+
+<!-- BLOCO 6: O QUE É O GUIA (6 partes) -->
+<section><div class="wrap">
+ <h2>O caminho em 6 partes</h2>
+ <p class="sub">21 capítulos, cada um com leitura, <b>reflexão guiada</b> para escrever, uma parte prática (exercício, roteiro de mensagem ou postura para treinar) e uma <b>frase-chave</b>. E, no fim, um <b>diário</b> com páginas para escrever.</p>
+ <div class="pgrid">
+  <div class="parte"><span class="n">Parte 1</span><h3>Onde você se perdeu</h3><p>Entender como a anulação começou, sem culpa.</p><ul><li>Fazer falta começa quando você para de se anular</li><li>O ciclo do autoabandono</li><li>A raiz da carência afetiva</li></ul></div>
+  <div class="parte"><span class="n">Parte 2</span><h3>Parar de correr atrás</h3><p>Desfazer o hábito de insistir, explicar e provar.</p><ul><li>Parar de explicar, justificar e provar</li><li>O medo de ser esquecida</li><li>O poder de não reagir</li></ul></div>
+  <div class="parte"><span class="n">Parte 3</span><h3>Silêncio e presença, sem joguinho</h3><p>Se posicionar com calma, com roteiros para as situações difíceis.</p><ul><li>O silêncio que protege</li><li>Presença que não implora</li><li>Roteiros: o que dizer, o que não dizer</li></ul></div>
+  <div class="parte"><span class="n">Parte 4</span><h3>Reconstruir-se</h3><p>Cuidar do corpo, da rotina, da mente e da imagem de si.</p><ul><li>Amor-próprio não é egoísmo</li><li>Ficar sozinha sem solidão</li><li>Corpo, rotina e postura</li></ul></div>
+  <div class="parte"><span class="n">Parte 5</span><h3>Seguir com leveza</h3><p>Sair da dependência emocional e se escolher todos os dias.</p><ul><li>De “por que não fui suficiente?” a “por que aceitei tão pouco?”</li><li>Não depender emocionalmente</li><li>Escolher-se todos os dias</li></ul></div>
+  <div class="parte"><span class="n">Parte 6</span><h3>Planos de ação</h3><p>Passos concretos para colocar em prática.</p><ul><li>Plano de 7, 21 e 30 dias</li><li>15 folhas imprimíveis</li><li>FAQ, glossário e diário para escrever</li></ul></div>
+ </div>
+</div></section>
+
+<!-- BLOCO 7: GALERIA (páginas reais do PDF) -->
+<section class="gal"><div class="wrap">
+ <h2>Folheie por dentro</h2>
+ <p class="sub">Páginas reais do guia, para você ver como ele é feito para ser lido, escrito e usado.</p>
+</div>
+ <div class="gscroll">
+  <figure><img loading="lazy" src="images/pag-sumario.webp" alt="Página do sumário do guia" width="560" height="792"><figcaption>Sumário</figcaption></figure>
+  <figure><img loading="lazy" src="images/pag-capitulo.webp" alt="Abertura do capítulo 1 do guia" width="560" height="792"><figcaption>Abertura de capítulo</figcaption></figure>
+  <figure><img loading="lazy" src="images/pag-roteiros.webp" alt="Página do capítulo de roteiros" width="560" height="792"><figcaption>Capítulo de roteiros</figcaption></figure>
+  <figure><img loading="lazy" src="images/pag-plano-21.webp" alt="Página do plano de 21 dias" width="560" height="792"><figcaption>Plano de 21 dias</figcaption></figure>
+  <figure><img loading="lazy" src="images/pag-folha.webp" alt="Folha imprimível do guia" width="560" height="792"><figcaption>Folha imprimível</figcaption></figure>
+  <figure><img loading="lazy" src="images/pag-faq.webp" alt="Página de perguntas frequentes do guia" width="560" height="792"><figcaption>Perguntas frequentes</figcaption></figure>
+ </div>
+ <p class="gdica">← deslize para ver mais →</p>
+</section>
+
+<!-- BLOCO 8: ROTEIROS -->
+<section><div class="wrap rot">
+ <div>
+  <p class="eyebrow" style="text-align:left">Na hora H</p>
+  <h2>Saber o que dizer quando a emoção está alta</h2>
+  <p>Quando a emoção sobe, as palavras somem e voltamos aos velhos padrões: explicar demais, implorar, atacar ou ceder. Por isso o guia traz um <b>banco de 8 roteiros</b> para você adaptar à sua voz: dizer que algo incomodou, pedir clareza, recusar sem culpa, pedir espaço, encerrar, responder a quem volta e mais, além de posturas que falam por você e a <b>regra das 24 horas</b>.</p>
+ </div>
+ <div class="rbox">
+  <span class="tag">ROTEIRO · RECUSAR SEM CULPA</span>
+  <p>“Obrigada pelo convite, mas não vou.”</p>
+  <p>“Desta vez não vai dar. Fica para uma próxima.”</p>
+  <small>Trecho do capítulo 13. “Não” é uma frase completa: você não precisa de uma desculpa elaborada para recusar.</small>
+ </div>
+</div></section>
+
+<!-- BLOCO 9: PLANOS + FOLHAS -->
+<section class="planos"><div class="wrap">
+ <h2>Do entender ao praticar</h2>
+ <p class="sub">Ler ajuda. Praticar muda. A Parte 6 transforma o guia em passos pequenos, dia após dia.</p>
+ <div class="pl">
+  <div><span class="d">7</span><br><span class="u">dias</span><h3>Primeira semana</h3><p>Para começar leve e sem pressão.</p></div>
+  <div><span class="d">21</span><br><span class="u">dias</span><h3>Nova postura</h3><p>Semana 1: voltar para mim. Semana 2: me posicionar. Semana 3: sustentar.</p></div>
+  <div><span class="d">30</span><br><span class="u">dias</span><h3>Vida inteira</h3><p>Para fazer do cuidado consigo um hábito.</p></div>
+ </div>
+ <div class="folhas">
+  <h3 style="font-size:1.4rem">15 folhas imprimíveis para deixar à vista</h3>
+  <div class="chips"><span>Meus “sins” e meus “nãos”</span><span>Termômetro de reciprocidade</span><span>Minha lista de limites</span><span>Carta que não vou enviar</span><span>Roda do autocuidado</span><span>Rotina da manhã e da noite</span><span>Cartão SOS</span><span>Diário de gratidão</span><span>Metas de 30 dias</span><span>Frases-âncora</span><span>Registro de recaídas, sem culpa</span><span>Meu contrato comigo</span><span>Planejando uma conversa difícil</span><span>Calendário das marcas</span><span>As colunas da minha casa</span></div>
+ </div>
+</div></section>
+
+<!-- BLOCO 10: BÔNUS -->
+<section><div class="wrap">
+ <h2>E você leva 3 bônus</h2>
+ <p class="sub">Materiais de apoio para os momentos em que você precisa de clareza rápida.</p>
+ <div class="bgrid">
+  <div class="bonus"><img loading="lazy" src="images/capa-bonus-1.webp" alt="Capa do bônus Checklist Eu Me Escolho" width="420" height="593"><span class="t">Bônus 1</span><h3>Checklist Eu Me Escolho</h3><p>Cinco checklists para imprimir e marcar: sinais de autoabandono, “antes de mandar mensagem”, limites saudáveis, rotina de 7 dias e plano pós-recaída.</p><span class="pg">14 páginas</span></div>
+  <div class="bonus"><img loading="lazy" src="images/capa-bonus-2.webp" alt="Capa do bônus Mural de Frases" width="420" height="593"><span class="t">Bônus 2</span><h3>Mural de 100 frases e 30 legendas</h3><p>100 frases de autoestima e postura, mais 30 legendas prontas para as suas redes. Frases autorais, para você e não para mandar recado.</p><span class="pg">36 páginas</span></div>
+  <div class="bonus"><img loading="lazy" src="images/capa-bonus-3.webp" alt="Capa do bônus Guia SOS" width="420" height="593"><span class="t">Bônus 3</span><h3>Guia SOS “Vontade de mandar mensagem”</h3><p>Para a hora em que bate a vontade de mandar mensagem: protocolo de 10 minutos, 3 técnicas de ancoragem, carta que não vai ser enviada e mini-plano de 3 dias.</p><span class="pg">16 páginas</span></div>
+ </div>
+</div> <p class="sub" style="margin:26px auto 0"><b>Extra:</b> áudio Aprenda a Fazer Falta.</p>
+</section>
+
+<!-- BLOCO 11: PARA QUEM É / NÃO É -->
+<section class="pq"><div class="wrap">
+ <h2>Para quem é este guia</h2>
+ <div class="pqg">
+  <div class="sim"><h3>É para você, se…</h3><ul><li>você sente que se adapta mais do que deveria</li><li>quer parar de explicar, insistir e provar o seu valor</li><li>quer um passo a passo prático, não só reflexão</li><li>está em um relacionamento, saiu de um ou está entre um e outro</li></ul></div>
+  <div class="nao"><h3>Vale saber antes</h3><ul><li>Não é um truque para alguém voltar. Nenhum resultado é garantido</li><li>Não ensina joguinho, ciúme nem “silêncio estratégico”</li><li>Não substitui psicólogo, terapia ou médico</li><li>Se há violência, ameaça ou controle, procure ajuda: Ligue 180</li></ul></div>
+ </div>
+</div></section>
+
+<!-- BLOCO 12: OFERTA -->
+<section class="meio" id="oferta"><div class="wrap">
+ <h2>Tudo isso por um valor simbólico</h2>
+ <p class="sub">Um pagamento único. Sem mensalidade.</p>
+ <div class="card">
+  <div class="preco"><span class="de">De <s>R$<span data-ancora>67</span></s></span><span class="por">por R$<span data-preco>27,90</span></span></div>
+  <ul>
+   <li><b>Guia Aprenda a Fazer Falta</b>: 205 páginas, 21 capítulos em 6 partes</li>
+   <li>Planos de 7, 21 e 30 dias e 15 folhas imprimíveis</li>
+   <li><b>Bônus 1:</b> Checklist Eu Me Escolho</li>
+   <li><b>Bônus 2:</b> Mural de 100 frases e 30 legendas</li>
+   <li><b>Bônus 3:</b> Guia SOS “Vontade de mandar mensagem”</li>
+   <li><b>Extra:</b> áudio Aprenda a Fazer Falta</li>
+   <li>Pagamento por cartão ou Pix</li>
+   <li>Acesso pelo e-mail da Kiwify depois da confirmação do pagamento</li>
+   <li><span data-garantia>7</span> dias de garantia</li>
+  </ul>
+  <a class="btn full" href="#checkout-pendente" data-checkout>Quero me escolher</a>
+  <p class="mini">🔒 Compra segura · pagamento único</p>
+ </div>
+</div></section>
+
+<!-- BLOCO 13: GARANTIA -->
+<section><div class="wrap">
+ <div class="gar">
+  <div class="selo"><b data-garantia>7</b><span>dias</span></div>
+  <h2>Garantia de <span data-garantia>7</span> dias</h2>
+  <p>Leia, faça os exercícios e veja se o guia faz sentido para você. Se não fizer, peça o reembolso integral dentro de <span data-garantia>7</span> dias da compra, escrevendo para <a href="mailto:sarahprintes00@gmail.com">sarahprintes00@gmail.com</a>.</p>
+ </div>
+</div></section>
+
+<!-- BLOCO 14: CARTA DE ABERTURA (trecho real do guia) -->
+<section class="carta"><div class="wrap">
+ <h2>Um trecho da carta de abertura</h2>
+ <div class="cartabox">
+  <p>“Para você, que cansou de caber em lugares pequenos.</p>
+  <p>Talvez você tenha chegado até aqui depois de uma noite olhando para o celular, esperando uma mensagem que não veio. Talvez exista só um cansaço antigo de ser sempre aquela que se adapta, que entende, que espera, que dá o primeiro passo.</p>
+  <p>Não tenha pressa. Você não precisa estar pronta para começar. Só precisa estar disposta a se olhar com um pouco mais de gentileza do que ontem.</p>
+  <p class="ass">Com carinho, e com fé na mulher que você está voltando a ser.”</p>
+  <p class="src">Trecho do guia Aprenda a Fazer Falta, página 8.</p>
+ </div>
+</div></section>
+
+<!-- BLOCO 15: FAQ -->
+<section><div class="wrap">
+ <h2>Perguntas frequentes</h2>
+ <div style="height:18px"></div>
+ <details><summary>Se eu fizer tudo o que está no guia, ele vai voltar?</summary><p>Não existe essa garantia, e desconfie de qualquer material que prometa isso. O comportamento de outra pessoa depende de fatores que você não controla. O guia oferece o que está nas suas mãos: uma postura mais inteira, que pode melhorar a sua vida e as suas relações.</p></details>
+ <details><summary>Posso usar se ainda estou no relacionamento?</summary><p>Sim. Muitos capítulos falam sobre se posicionar, pedir com clareza e parar de se anular dentro da relação.</p></details>
+ <details><summary>O guia ensina a dar um tempo de silêncio ou fazer joguinho?</summary><p>Não. O guia não trabalha com prazos de silêncio estratégico, porque isso transforma cuidado em joguinho. A pergunta que ele propõe é: quanto tempo eu preciso para me sentir em paz?</p></details>
+ <details><summary>Isso substitui terapia?</summary><p>Não. É um material educativo e não substitui acompanhamento psicológico ou médico. Em sofrimento intenso, o CVV atende pelo 188, a qualquer hora.</p></details>
+ <details><summary>Em que formato eu recebo?</summary><p>Em PDF, para ler no celular, no computador ou imprimir. O acesso chega por e-mail depois da confirmação do pagamento.</p></details>
+ <details><summary>É mensalidade?</summary><p>Não. O pagamento é único: R$<span data-preco>27,90</span>.</p></details>
+ <details><summary>E se eu não gostar?</summary><p>Você tem <span data-garantia>7</span> dias de garantia. É só escrever para <a href="mailto:sarahprintes00@gmail.com">sarahprintes00@gmail.com</a> e pedir o reembolso.</p></details>
+</div></section>
+
+<!-- BLOCO 16: CTA FINAL -->
+<section class="final" id="final"><div class="wrap">
+ <h2>Você merece ocupar o seu lugar</h2>
+ <p class="sub">Comece hoje, no seu ritmo, com um capítulo por dia.</p>
+ <div class="card">
+  <div class="preco"><span class="de">De <s>R$<span data-ancora>67</span></s></span><span class="por">por R$<span data-preco>27,90</span></span></div>
+  <ul><li>Guia de 205 páginas + 3 bônus</li><li>Pagamento único</li><li><span data-garantia>7</span> dias de garantia</li></ul>
+  <a class="btn full" href="#checkout-pendente" data-checkout>Quero me escolher</a>
+  <p class="mini">🔒 Compra segura</p>
+ </div>
+</div></section>
+
+<!-- BLOCO 17: RODAPÉ -->
+<footer>
+ <p><b>Aprenda a Fazer Falta</b></p>
+ <p>Material educativo. Não substitui acompanhamento psicológico ou médico.</p>
+ <p>Se você vive uma situação de violência, ligue 180. Em sofrimento emocional intenso, o CVV atende pelo 188. Em emergência, 190.</p>
+ <p>Nenhum resultado é garantido: cada história é única.</p>
+ <p>Contato: <a href="mailto:sarahprintes00@gmail.com">sarahprintes00@gmail.com</a></p>
+ <p><a href="termos/">Termos de Uso</a> · <a href="privacidade/">Política de Privacidade</a></p>
+ <p>Capas com imagem ilustrativa gerada por IA. Este site não faz parte do Facebook ou da Meta.</p>
+</footer>
+
+<div class="sticky" id="sticky"><div class="p"><s>De R$<span data-ancora>67</span></s><b>R$<span data-preco>27,90</span></b></div><a class="btn" href="#checkout-pendente" data-checkout>Quero me escolher</a></div>
+
+<script>
+/* Preenche tudo a partir do CONFIG */
+document.querySelectorAll('[data-preco]').forEach(function(e){e.textContent=CONFIG.preco});
+document.querySelectorAll('[data-ancora]').forEach(function(e){e.textContent=CONFIG.ancora});
+document.querySelectorAll('[data-garantia]').forEach(function(e){e.textContent=CONFIG.garantiaDias});
+/* Repassa UTM, fbclid e src/sck da URL para o checkout. Eventos de checkout e compra ficam por conta da Kiwify. */
+var ckUrl=(function(){try{var u=new URL(CONFIG.checkoutUrl),q=new URLSearchParams(location.search);q.forEach(function(v,k){if(/^(utm_|fbclid$|src$|sck$)/.test(k))u.searchParams.set(k,v);});return u.toString();}catch(e){return CONFIG.checkoutUrl;}})();
+document.querySelectorAll('[data-checkout]').forEach(function(a){a.setAttribute('href',ckUrl);a.addEventListener('click',function(){if(window.fbq)fbq('trackCustom','CliqueCheckout',{value:Number(String(CONFIG.preco).replace(',','.')),currency:'BRL'});});});
+/* Barra fixa de compra no celular: aparece depois do topo e some perto dos blocos de oferta */
+(function(){var s=document.getElementById('sticky'),h=document.querySelector('.hero'),o=document.getElementById('oferta'),f=document.getElementById('final');
+function chk(){var y=window.scrollY,hb=h.offsetTop+h.offsetHeight-120;var hide=false;[o,f].forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight&&r.bottom>0)hide=true;});
+s.classList.toggle('on',y>hb&&!hide);}
+window.addEventListener('scroll',chk,{passive:true});chk();})();
+</script>
+</body>
+</html>
