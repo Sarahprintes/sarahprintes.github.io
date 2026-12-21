@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vetor Print | Vetores e fotogravações prontos para o laser em segundos</title>
+<meta name="description" content="Transforme logos, fotos e nomes em vetores SVG limpos e fotogravações prontas para gravação e corte a laser. 100% online. Assinatura de R$ 37/mês com 150 créditos.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#6D28D9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236D28D9'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' fill='white' text-anchor='middle'%3EVP%3C/text%3E%3C/svg%3E">
+<!--
+=====================================================================
+ CONFIG: único lugar para trocar preço, créditos, checkout e pixel.
+ Tudo na página é preenchido a partir daqui (data-attributes).
+ preco: R$ 37,00/mês com 150 créditos (Grotinho, lançamento Vetor Print).
+ checkoutUrl: enquanto o checkout final não é conectado, aponta para o app.
+   Quando o checkout existir, troque só esta linha.
+ pixelId: vazio = o pixel NÃO carrega. Quando a Metinha enviar o ID, cole aqui.
+   Carrega: init + PageView + ViewContent. Clique nos botões = evento custom CliqueCheckout.
+   InitiateCheckout e Purchase NÃO ficam nesta página: ficam no checkout.
+=====================================================================
+-->
+<script>
+const CONFIG = {
+  preco: '37,00',                          // assinatura mensal, em reais
+  creditos: 150,                           // créditos inclusos por mês
+  checkoutUrl: 'https://vetor-print.vercel.app', // checkout final ainda será conectado
+  pixelId: ''                              // ID do Meta Pixel (enviar pela Metinha)
+};
+</script>
+<script>
+/* Meta Pixel: código base (init + PageView + ViewContent). Só carrega se CONFIG.pixelId estiver preenchido. */
+if(CONFIG.pixelId){
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', CONFIG.pixelId);fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Vetor Print',value:Number(String(CONFIG.preco).replace(',','.')),currency:'BRL'});
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--roxo:#6D28D9;--roxo2:#5B21B6;--roxo3:#4C1D95;--lilas:#F5F3FF;--lilas2:#EDE9FE;--borda:#E6DFF5;--branco:#FFFFFF;--tinta:#1E1B2E;--cinza:#5F5673}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--branco);color:var(--tinta);line-height:1.6;font-size:17px;-webkit-text-size-adjust:100%;overflow-x:hidden}
+svg{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
+h2{font-size:2rem;text-align:center;margin-bottom:12px;color:var(--tinta);font-weight:800}
+h2 em{font-style:normal;color:var(--roxo)}
+.sub{text-align:center;max-width:680px;margin:0 auto 34px;color:var(--cinza)}
+section{padding:64px 0}
+.lilas{background:var(--lilas)}
+.eyebrow{display:inline-block;color:var(--roxo);background:var(--lilas2);font-weight:800;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.center{text-align:center}
+.center .eyebrow{margin-bottom:14px}
+
+.top{background:var(--roxo3);color:#fff;text-align:center;font-size:.84rem;font-weight:600;padding:9px 12px}
+.nav{background:#fff;border-bottom:1px solid var(--borda)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;text-decoration:none}
+.logo .mk{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--roxo),var(--roxo3));color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:900}
+.logo b{color:var(--roxo)}
+.nav .lnk{display:none}
+
+.btn{display:inline-block;background:var(--roxo);color:#fff;text-decoration:none;font-weight:800;font-size:1.08rem;padding:17px 30px;border-radius:14px;box-shadow:0 10px 24px rgba(109,40,217,.28);text-align:center;transition:background .15s,transform .15s}
+.btn:hover{background:var(--roxo2);transform:translateY(-1px)}
+.btn.full{display:block}
+.mini{font-size:.86rem;color:var(--cinza);margin-top:12px}
+
+/* hero */
+.hero{background:radial-gradient(900px 420px at 85% 0%,var(--lilas2) 0,transparent 70%),linear-gradient(180deg,var(--lilas) 0,#fff 100%);padding:48px 0 64px}
+.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero h1{font-size:2.6rem;font-weight:900;margin:14px 0 16px}
+.hero h1 em{font-style:normal;color:var(--roxo)}
+.lead{font-size:1.14rem;color:#3b3552;margin-bottom:18px}
+.hcheck{list-style:none;margin:0 0 24px}
+.hcheck li{padding-left:30px;position:relative;margin-bottom:7px}
+.hcheck li:before{content:"";position:absolute;left:0;top:.35em;width:19px;height:19px;border-radius:50%;background:var(--roxo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
+.pricepill{display:inline-flex;align-items:baseline;gap:6px;flex-wrap:wrap;background:#fff;border:1px solid var(--borda);border-radius:12px;padding:8px 14px;margin-bottom:18px;font-size:.95rem;color:var(--cinza)}
+.pricepill .dia2{white-space:nowrap}
+.pricepill b{color:var(--roxo);font-size:1.25rem;white-space:nowrap}
+
+/* mockup do fluxo */
+.mock{background:#fff;border:1px solid var(--borda);border-radius:22px;box-shadow:0 24px 60px rgba(76,29,149,.16);overflow:hidden}
+.mock .bar{display:flex;align-items:center;gap:6px;padding:11px 14px;border-bottom:1px solid var(--borda);background:#fff}
+.mock .bar i{width:10px;height:10px;border-radius:50%;background:var(--lilas2);display:block}
+.mock .bar span{margin-left:8px;font-size:.8rem;color:var(--cinza);font-weight:600}
+.flow{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;align-items:center;gap:6px;padding:18px 14px 8px}
+.tile{border:1px solid var(--borda);border-radius:14px;background:var(--lilas);padding:8px;text-align:center}
+.tile svg{width:100%;height:auto;border-radius:8px;background:#fff}
+.tile small{display:block;font-size:.74rem;font-weight:700;color:var(--cinza);margin-top:6px;line-height:1.25}
+.tile.res{background:var(--roxo);border-color:var(--roxo)}
+.tile.res small{color:#fff}
+.arr{color:var(--roxo);display:grid;place-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px 14px 16px}
+.chips span{font-size:.74rem;font-weight:700;color:var(--roxo2);background:var(--lilas2);border-radius:999px;padding:4px 10px}
+.chips span.on{background:var(--roxo);color:#fff}
+
+/* faixa */
+.faixa{background:var(--roxo);color:#fff;padding:22px 0}
+.faixa ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.faixa li{font-weight:700;font-size:.98rem;line-height:1.3}
+.faixa li span{display:block;font-weight:500;font-size:.84rem;opacity:.85;margin-top:2px}
+
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--borda);border-radius:18px;padding:24px 22px;box-shadow:0 4px 14px rgba(76,29,149,.05)}
+.card h3{font-size:1.15rem;margin-bottom:8px;color:var(--tinta)}
+.card p{color:var(--cinza);font-size:.98rem}
+.ic{width:48px;height:48px;border-radius:14px;background:var(--lilas2);display:grid;place-items:center;margin-bottom:14px}
+.pain .card{border-top:4px solid var(--roxo)}
+
+/* estilos */
+.styles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.st{background:#fff;border:1px solid var(--borda);border-radius:18px;padding:12px;text-align:center;box-shadow:0 4px 14px rgba(76,29,149,.05)}
+.st svg{width:100%;height:auto;border-radius:12px;border:1px solid var(--borda)}
+.st h3{font-size:1.02rem;margin:12px 0 4px;color:var(--roxo2)}
+.st p{font-size:.86rem;color:var(--cinza);line-height:1.45}
+
+
+/* como funciona */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{position:relative;background:#fff;border:1px solid var(--borda);border-radius:18px;padding:28px 22px 24px}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--roxo);color:#fff;font-weight:900;font-size:1.2rem;display:grid;place-items:center;margin-bottom:14px}
+.step h3{font-size:1.15rem;margin-bottom:6px}
+.step p{color:var(--cinza);font-size:.98rem}
+
+/* recursos */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+.tags span{background:#fff;border:1px solid var(--borda);color:var(--roxo2);font-weight:700;border-radius:999px;padding:8px 16px;font-size:.95rem}
+
+/* oferta */
+.oferta-sec{background:linear-gradient(180deg,var(--lilas),#fff)}
+.plano{max-width:520px;margin:0 auto;background:#fff;border:2px solid var(--roxo);border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(76,29,149,.18)}
+.plano .ph{background:var(--roxo);color:#fff;text-align:center;padding:14px;font-weight:800;letter-spacing:.04em}
+.plano .pb{padding:28px 26px 26px;text-align:center}
+.plano .nome{font-weight:800;font-size:1.2rem}
+.plano .pr{display:flex;justify-content:center;align-items:flex-start;gap:4px;margin:10px 0 2px;color:var(--roxo)}
+.plano .pr .rs{font-size:1.3rem;font-weight:800;margin-top:12px}
+.plano .pr .v{font-size:3.6rem;font-weight:900;line-height:1}
+.plano .pr .m{font-size:1.1rem;font-weight:700;align-self:flex-end;margin-bottom:8px}
+.plano .dia{color:var(--cinza);font-size:.95rem;margin-bottom:18px}
+.plano ul{list-style:none;text-align:left;margin:0 0 22px}
+.plano li{padding:9px 0 9px 32px;position:relative;border-bottom:1px dashed var(--borda)}
+.plano li:before{content:"";position:absolute;left:0;top:.85em;width:20px;height:20px;border-radius:50%;background:var(--lilas2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%236D28D9' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
+
+/* faq */
+.faq{max-width:780px;margin:0 auto}
+details{background:#fff;border:1px solid var(--borda);border-radius:14px;margin-bottom:12px;padding:0 18px}
+summary{cursor:pointer;font-weight:700;padding:16px 30px 16px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--roxo);font-size:1.5rem;font-weight:700}
+details[open] summary:after{content:"−"}
+details p{color:var(--cinza);padding:0 0 16px}
+
+.final{background:linear-gradient(135deg,var(--roxo),var(--roxo3));color:#fff;text-align:center}
+.final h2{color:#fff}
+.final p{max-width:620px;margin:0 auto 26px;opacity:.92}
+.final .btn{background:#fff;color:var(--roxo2);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.final .btn:hover{background:var(--lilas)}
+
+footer{background:#1E1B2E;color:#cfc9e3;font-size:.84rem;text-align:center;padding:28px 18px 34px;line-height:1.7}
+footer a{color:#fff}
+
+/* barra fixa mobile */
+.sticky{display:none}
+@media (min-width:901px) and (max-height:860px){
+  .hero{padding:22px 0 36px}
+  .hero h1{font-size:2.25rem;margin:8px 0 10px}
+  .lead{margin-bottom:12px}
+  .hcheck li{margin-bottom:5px}
+}
+@media (max-width:900px){
+  .hgrid{grid-template-columns:1fr;gap:34px}
+  .hero{padding:34px 0 48px}
+  .hero h1{font-size:2.05rem}
+  .styles{grid-template-columns:repeat(2,1fr)}
+  .grid3,.feat,.steps{grid-template-columns:1fr}
+  .faixa ul{grid-template-columns:repeat(2,1fr);gap:18px 12px}
+  h2{font-size:1.65rem}
+  section{padding:48px 0}
+}
+@media (max-width:760px){
+  .sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--borda);padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(76,29,149,.12);transform:translateY(110%);transition:transform .25s}
+  .sticky.on{transform:none}
+  .sticky .btn{display:block;padding:14px 18px;font-size:1rem;border-radius:12px}
+  body{padding-bottom:0}
+}
+@media (max-width:760px){
+  .hero{padding:16px 0 36px}
+  .nav .wrap{height:54px}
+  .hero h1{font-size:1.72rem;margin:8px 0 10px}
+  .lead{font-size:1.04rem;margin-bottom:14px}
+  .hcheck{margin-bottom:16px}
+  .hcheck li{margin-bottom:5px}
+}
+@media (max-width:420px){
+  .hero h1{font-size:1.7rem}
+  .flow{grid-template-columns:1fr 20px 1fr 20px 1fr;padding:14px 8px 6px;gap:3px}
+  .tile{padding:5px}
+  .tile small{font-size:.66rem}
+}
+</style>
+</head>
+<body>
+
+<div class="top">Vetor Print · Assinatura de <b>R$ <span data-preco>37,00</span>/mês</b> com <b><span data-creditos>150</span> créditos</b> inclusos</div>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#"><span class="mk">VP</span>Vetor&nbsp;<b>Print</b></a>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero" id="topo"><div class="wrap hgrid">
+  <div>
+    <span class="eyebrow">Vetorizador para gravação a laser</span>
+    <h1>Transforme fotos e logos em <em>vetores prontos para o laser</em> em segundos</h1>
+    <p class="lead">Chega de perder horas no CorelDRAW ou no Illustrator, ou de esperar e pagar um vetorizador avulso. Envie a logo, a foto ou escreva um nome, escolha o estilo e baixe o arquivo pronto para gravar.</p>
+    <ul class="hcheck">
+      <li>Estilos artísticos prontos para laser, com vetor SVG de verdade</li>
+      <li>Removedor de fundo para imagens com fundo liso</li>
+      <li>Download em SVG limpo e PNG transparente em alta resolução</li>
+      <li>100% online no navegador, sem instalar programas pesados</li>
+    </ul>
+    <div class="pricepill">A partir de <b>R$ <span data-preco>37,00</span>/mês</b> <span class="dia2">· menos de R$ 1,25 por dia</span></div><br>
+    <a class="btn" data-checkout href="https://vetor-print.vercel.app">Quero o Vetor Print agora</a>
+    <p class="mini">Funciona no computador, no tablet e no celular.</p>
+  </div>
+  <div class="mock" aria-label="Fluxo: foto ou logo, estilo e arquivo pronto para o laser">
+    <div class="bar"><i></i><i></i><i></i><span>Vetor Print · Editor</span></div>
+    <div class="flow">
+      <div class="tile">
+        <svg viewBox="0 0 120 120" role="img" aria-label="Foto original">
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d3ea"/><stop offset="1" stop-color="#a79cc4"/></linearGradient><radialGradient id="g2" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#efeaf8"/><stop offset="1" stop-color="#8d82ad"/></radialGradient></defs>
+          <rect width="120" height="120" fill="url(#g1)"/>
+          <circle cx="60" cy="46" r="24" fill="url(#g2)"/>
+          <path d="M18 120c4-30 22-44 42-44s38 14 42 44z" fill="url(#g2)"/>
+        </svg>
+        <small>Foto ou logo</small>
+      </div>
+      <div class="arr"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="tile">
+        <svg viewBox="0 0 120 120" role="img" aria-label="Estilo Nanquim">
+          <defs><pattern id="hh" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="5" stroke="#1E1B2E" stroke-width="1.2"/></pattern><pattern id="hh2" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><line x1="0" y1="0" x2="0" y2="4" stroke="#1E1B2E" stroke-width=".9"/></pattern></defs>
+          <rect width="120" height="120" fill="#fff"/>
+          <circle cx="60" cy="46" r="24" fill="url(#hh)" stroke="#1E1B2E" stroke-width="2.2"/>
+          <path d="M44 30c6-8 22-10 30-2" fill="none" stroke="#1E1B2E" stroke-width="2"/>
+          <circle cx="52" cy="46" r="2.2" fill="#1E1B2E"/><circle cx="68" cy="46" r="2.2" fill="#1E1B2E"/>
+          <path d="M53 56c4 3 10 3 14 0" fill="none" stroke="#1E1B2E" stroke-width="2" stroke-linecap="round"/>
+          <path d="M18 120c4-30 22-44 42-44s38 14 42 44z" fill="url(#hh2)" stroke="#1E1B2E" stroke-width="2.2"/>
+        </svg>
+        <small>Estilo Nanquim</small>
+      </div>
+      <div class="arr"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="tile res">
+        <svg viewBox="0 0 120 120" role="img" aria-label="Gravado em copo térmico">
+          <rect width="120" height="120" fill="#5B21B6"/>
+          <path d="M36 14h48l-5 96H41z" fill="#3b2a63" stroke="#c4b5fd" stroke-width="2"/>
+          <ellipse cx="60" cy="14" rx="24" ry="5" fill="#2a1d4a" stroke="#c4b5fd" stroke-width="2"/>
+          <g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="60" cy="50" r="13"/>
+            <path d="M40 92c3-16 11-23 20-23s17 7 20 23"/>
+            <path d="M50 38c4-5 14-6 19-1"/>
+          </g>
+          <g stroke="#e9e2ff" stroke-width=".8" opacity=".9"><path d="M52 50h16M52 54h16M54 46h12M50 84h20M48 88h24"/></g>
+        </svg>
+        <small>Pronto pro laser</small>
+      </div>
+    </div>
+    <div class="chips"><span class="on">SVG</span><span>PNG transparente</span><span>Versão branca</span><span>Tamanho em mm</span></div>
+  </div>
+</div></header>
+
+<!-- FAIXA -->
+<div class="faixa"><div class="wrap"><ul>
+  <li>3 modos de arte<span>Logo, Foto e Nome/texto</span></li>
+  <li>7 estilos artísticos<span>com vetor SVG real</span></li>
+  <li>SVG e PNG<span>fundo transparente</span></li>
+  <li>100% online<span>direto no navegador</span></li>
+</ul></div></div>
+
+<!-- DOR -->
+<section class="pain"><div class="wrap">
+  <div class="center"><span class="eyebrow">Você se reconhece?</span></div>
+  <h2>Preparar a arte para o laser <em>não precisa tomar o seu dia</em></h2>
+  <p class="sub">Quem grava copos, brindes, placas e chaveiros sabe quanto tempo vai embora só para deixar a arte pronta.</p>
+  <div class="grid3">
+    <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Horas vetorizando</h3><p>Refazer contornos, limpar fundo e testar ajustes no CorelDRAW ou no Illustrator, arte por arte.</p></div>
+    <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg></div><h3>Foto que vira mancha</h3><p>Foto de pessoa não vira logo sozinha. Sem o tratamento certo, a fotogravação sai escura e sem detalhe.</p></div>
+    <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.6 5 3.2 5 1.3 5 3.3-2.2 3-5 3-5-1.1-5-3"/></svg></div><h3>Vetorizador avulso</h3><p>Pagar e esperar por cada logo ou foto, e ainda depender do prazo de outra pessoa para entregar o pedido.</p></div>
+  </div>
+</div></section>
+
+<!-- COMO FUNCIONA -->
+<section class="lilas" id="como"><div class="wrap">
+  <div class="center"><span class="eyebrow">Como funciona</span></div>
+  <h2>Da imagem ao arquivo pronto <em>em 3 passos</em></h2>
+  <p class="sub">Sem curva de aprendizado de programa de vetor.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Envie a imagem ou escreva o nome</h3><p>Envie PNG, JPG ou WEBP (ou cole com Ctrl+V). Também dá para digitar um nome ou frase e escolher entre 8 fontes.</p></div>
+    <div class="step"><div class="n">2</div><h3>Escolha o tipo e o estilo</h3><p>Logo/desenho, Foto ou Nome/texto. Ajuste sensibilidade, contraste, limpeza e suavidade até ficar limpinho, e veja o antes e depois.</p></div>
+    <div class="step"><div class="n">3</div><h3>Baixe o SVG ou o PNG</h3><p>Escolha o tamanho final em milímetros e baixe o SVG no tamanho certo ou o PNG transparente em alta resolução.</p></div>
+  </div>
+  <div class="center" style="margin-top:34px"><a class="btn" data-checkout href="https://vetor-print.vercel.app">Começar agora por R$ <span data-preco-int>37</span>/mês</a></div>
+</div></section>
+
+<!-- ESTILOS -->
+<section id="estilos"><div class="wrap">
+  <div class="center"><span class="eyebrow">Estilos</span></div>
+  <h2>Estilos profissionais <em>prontos para o laser</em></h2>
+  <p class="sub">Escolha o visual da sua arte com um clique. As amostras abaixo são ilustrações do tipo de traço de cada estilo.</p>
+  <div class="styles">
+    <!-- amostras -->
+    <div class="st"><svg viewBox="0 0 160 130" role="img" aria-label="Amostra Nanquim"><rect width="160" height="130" fill="#fff"/><g fill="none" stroke="#1E1B2E" stroke-linecap="round"><path d="M80 22c-22 0-34 18-34 40 0 20 12 36 34 46 22-10 34-26 34-46 0-22-12-40-34-40z" stroke-width="4"/><path d="M62 52c4-6 12-6 16 0M82 52c4-6 12-6 16 0" stroke-width="3"/><path d="M70 80c6 6 14 6 20 0" stroke-width="3"/><path d="M56 36c8-8 18-10 26-9" stroke-width="5"/><path d="M50 66c2 12 8 22 16 28M110 66c-2 12-8 22-16 28" stroke-width="2"/></g><path d="M62 60c-4 8-4 16 0 22 6-2 8-12 6-22zM98 60c4 8 4 16 0 22-6-2-8-12-6-22z" fill="#1E1B2E"/></svg><h3>Nanquim</h3><p>Tinta preta limpa, contornos nítidos e áreas claras bem brancas.</p></div>
+    <div class="st"><svg viewBox="0 0 160 130" role="img" aria-label="Amostra Xilografia"><rect width="160" height="130" fill="#fff"/><path d="M80 18c-26 0-40 20-40 44 0 24 16 40 40 50 24-10 40-26 40-50 0-24-14-44-40-44z" fill="#1E1B2E"/><g stroke="#fff" stroke-linecap="round" fill="none"><path d="M54 44c10-12 22-16 34-15" stroke-width="3"/><path d="M50 56h18M50 64h16M52 72h14M94 56h16M94 64h16M96 72h12" stroke-width="2"/><ellipse cx="66" cy="58" rx="7" ry="4" fill="#fff" stroke="none"/><ellipse cx="94" cy="58" rx="7" ry="4" fill="#fff" stroke="none"/><circle cx="66" cy="58" r="2.2" fill="#1E1B2E" stroke="none"/><circle cx="94" cy="58" r="2.2" fill="#1E1B2E" stroke="none"/><path d="M80 62v12l-5 3" stroke-width="2.5"/><path d="M68 88c8 5 16 5 24 0" stroke-width="3"/><path d="M46 92l10-4M114 92l-10-4M50 30l8 6M110 30l-8 6" stroke-width="2"/></g></svg><h3>Xilografia</h3><p>Gravura em madeira, com contraste forte e entalhes limpos.</p></div>
+    <div class="st"><svg viewBox="0 0 160 130" role="img" aria-label="Amostra Hachuras"><defs><pattern id="hA" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="6" stroke="#1E1B2E" stroke-width="1.3"/></pattern><pattern id="hB" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><line x1="0" y1="0" x2="0" y2="6" stroke="#1E1B2E" stroke-width="1"/></pattern><clipPath id="cL"><rect x="0" y="0" width="80" height="130"/></clipPath></defs><rect width="160" height="130" fill="#fff"/><path d="M80 20c-24 0-36 20-36 42 0 22 14 38 36 48 22-10 36-26 36-48 0-22-12-42-36-42z" fill="url(#hA)" stroke="#1E1B2E" stroke-width="2"/><path d="M80 20c-24 0-36 20-36 42 0 22 14 38 36 48z" fill="url(#hB)" clip-path="url(#cL)"/><path d="M30 118c8-16 22-22 50-22s42 6 50 22" fill="url(#hA)" stroke="#1E1B2E" stroke-width="2"/><g fill="none" stroke="#1E1B2E" stroke-width="2.4" stroke-linecap="round"><path d="M62 56c4-4 10-4 14 0M84 56c4-4 10-4 14 0M72 84c5 4 11 4 16 0"/></g></svg><h3>Hachuras</h3><p>Sombreado em linhas cruzadas, fácil de gravar no laser.</p></div>
+    <div class="st"><svg viewBox="0 0 160 130" role="img" aria-label="Amostra Halftone"><defs><pattern id="d1" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.3" fill="#1E1B2E"/></pattern><pattern id="d2" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.6" fill="#1E1B2E"/></pattern><pattern id="d3" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="3.3" fill="#1E1B2E"/></pattern><clipPath id="cR"><rect x="80" y="0" width="80" height="130"/></clipPath></defs><rect width="160" height="130" fill="#fff"/><circle cx="80" cy="58" r="40" fill="url(#d1)"/><circle cx="80" cy="58" r="40" fill="url(#d2)" clip-path="url(#cR)"/><path d="M96 30c14 10 20 26 16 44-3 12-10 20-20 26 18-4 30-20 30-40 0-14-8-26-26-30z" fill="url(#d3)"/><path d="M34 122c10-14 26-18 46-18s36 4 46 18" fill="url(#d2)"/><circle cx="80" cy="58" r="40" fill="none" stroke="#1E1B2E" stroke-width="1.2" stroke-dasharray="2 3"/></svg><h3>Halftone</h3><p>Grade de pontos de alto contraste, boa para copo e brinde. Também tem a versão Halftone Leve, com pontos finos.</p></div>
+    <div class="st"><svg viewBox="0 0 160 130" role="img" aria-label="Amostra Gravura Moderna"><rect width="160" height="130" fill="#fff"/><g fill="none" stroke="#1E1B2E" stroke-width="2" stroke-linecap="round"><path d="M58 110c-8-20-12-44-6-66 4-16 16-26 30-26 16 0 26 12 26 26 0 10-6 16-12 18"/><path d="M64 112c-4-22-6-44 0-62 4-12 12-18 22-18 12 0 18 10 16 20-1 8-8 12-14 10"/><path d="M72 114c-2-20-2-40 2-56 3-10 10-14 16-12 8 2 8 12 2 16"/><path d="M96 62c8 4 12 12 10 22-2 8-8 14-16 16"/><path d="M52 112c10 6 40 6 56 0"/><path d="M100 30c6-6 10-12 10-18"/></g></svg><h3>Gravura Moderna</h3><p>Linhas contínuas e fluidas, com visual contemporâneo.</p></div>
+    <div class="st"><svg viewBox="0 0 160 130" role="img" aria-label="Amostra Gravura Clássica"><rect width="160" height="130" fill="#fff"/><circle cx="80" cy="65" r="56" fill="none" stroke="#1E1B2E" stroke-width="2.5"/><circle cx="80" cy="65" r="50" fill="none" stroke="#1E1B2E" stroke-width="1"/><g fill="#1E1B2E"><circle cx="80" cy="11" r="2"/><circle cx="80" cy="119" r="2"/><circle cx="26" cy="65" r="2"/><circle cx="134" cy="65" r="2"/></g><g fill="none" stroke="#1E1B2E" stroke-linecap="round"><path d="M80 26c-16 0-24 13-24 28 0 14 9 26 24 32 15-6 24-18 24-32 0-15-8-28-24-28z" stroke-width="1.8"/><path d="M62 46c6-10 14-14 22-14M60 56c2 10 6 18 12 24" stroke-width=".9"/><path d="M66 52c3-3 8-3 11 0M83 52c3-3 8-3 11 0" stroke-width="1.6"/><path d="M80 54v10l-3 2" stroke-width="1.2"/><path d="M72 74c5 3 11 3 16 0" stroke-width="1.4"/><path d="M56 96c8-6 14-8 24-8s16 2 24 8" stroke-width="1.6"/><path d="M64 90c-2 4-2 8 0 12M96 90c2 4 2 8 0 12M70 92v12M90 92v12M80 90v14" stroke-width=".8"/></g></svg><h3>Gravura Clássica</h3><p>Traço refinado de estúdio, no clima de medalhão.</p></div>
+    <div class="st"><svg viewBox="0 0 160 130" role="img" aria-label="Amostra Vetorização de Logos"><rect width="160" height="130" fill="#F5F3FF"/><g transform="translate(80 62)"><path d="M0-40 L34-20 L34 20 L0 40 L-34 20 L-34-20 Z" fill="none" stroke="#6D28D9" stroke-width="4" stroke-linejoin="round"/><path d="M0-24 L20-12 L20 12 L0 24 L-20 12 L-20-12 Z" fill="#6D28D9"/><path d="M-7 0 l5 6 l10-12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g fill="#6D28D9" opacity=".9"><rect x="40" y="108" width="80" height="6" rx="3"/></g></svg><h3>Vetorização de Logos</h3><p>Contorno limpo em preto e branco, versão branca para copo escuro e logo colorida em camadas.</p></div>
+    <div class="st"><svg viewBox="0 0 160 130" role="img" aria-label="Nome e texto vetorizado"><rect width="160" height="130" fill="#F5F3FF"/><path d="M22 78c18-40 40 20 58-14s34-20 58-4" fill="none" stroke="#C4B5FD" stroke-width="2" stroke-dasharray="4 4"/><text x="80" y="78" text-anchor="middle" font-family="'Great Vibes','Segoe Script','Brush Script MT',cursive" font-size="44" fill="#5B21B6">Helena</text><path d="M50 100h60" stroke="#6D28D9" stroke-width="2"/><circle cx="50" cy="100" r="3" fill="#6D28D9"/><circle cx="110" cy="100" r="3" fill="#6D28D9"/></svg><h3>Nome / texto</h3><p>Escreva nome ou frase com fontes prontas, curvatura e grossura ajustáveis. O arquivo sai em curvas.</p></div>
+  </div>
+</div></section>
+
+<!-- RECURSOS -->
+<section class="lilas" id="recursos"><div class="wrap">
+  <div class="center"><span class="eyebrow">Recursos</span></div>
+  <h2>Tudo o que você precisa <em>para deixar a arte pronta</em></h2>
+  <p class="sub">Ferramentas pensadas para quem grava no dia a dia.</p>
+  <div class="feat">
+    <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l5-1 10-10-4-4L5 15z"/><path d="M13 7l4 4"/><path d="M18 3l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg></div><h3>Removedor de fundo</h3><p>Remove fundo liso da imagem e gera PNG transparente, que você usa direto no modo Logo ou no modo Foto.</p></div>
+    <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></div><h3>SVG limpo e PNG em alta</h3><p>Baixe SVG vetorial ou PNG transparente em alta resolução, formatos padrão usados nos programas das máquinas a laser.</p></div>
+    <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 2.5 2.5 0 0 0 2-4c-.6-.8 0-2 1-2h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></div><h3>Versão branca</h3><p>Arte preta para superfície clara e versão branca para copo escuro, sem precisar refazer a arte.</p></div>
+    <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></div><h3>Tamanho final em mm</h3><p>Presets para copo (frente e volta toda), pingente e brinde/chaveiro, ou largura exata. O SVG já sai nesse tamanho.</p></div>
+    <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3"/><path d="M9 9h6v6H9z"/></svg></div><h3>Antes e depois</h3><p>Compare o original com o resultado em fundo transparente, claro ou escuro antes de baixar.</p></div>
+    <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>100% online</h3><p>Roda no navegador, sem instalar programas pesados. Conta, créditos e histórico das suas artes.</p></div>
+  </div>
+</div></section>
+
+<!-- PARA QUEM -->
+<section><div class="wrap">
+  <div class="center"><span class="eyebrow">Para quem é</span></div>
+  <h2>Feito para quem trabalha com <em>gravação e corte a laser</em></h2>
+  <p class="sub">Máquinas de fibra, CO2 e diodo, nos materiais do dia a dia.</p>
+  <div class="tags">
+    <span>Copos térmicos</span><span>Canecas</span><span>MDF</span><span>Acrílico</span><span>Brindes</span><span>Chaveiros</span><span>Pingentes</span><span>Couro</span><span>Metal</span><span>Joias</span><span>Placas</span>
+  </div>
+  <div class="grid3" style="margin-top:30px">
+    <div class="card"><h3>Personalizados</h3><p>Nomes, datas e fotos em copos, pingentes e presentes sob encomenda.</p></div>
+    <div class="card"><h3>Brindes e empresas</h3><p>Logos de clientes vetorizadas com rapidez para lotes de brindes.</p></div>
+    <div class="card"><h3>Quem está começando</h3><p>Para quem tem a máquina, mas ainda não domina programas de vetor.</p></div>
+  </div>
+</div></section>
+
+<!-- OFERTA -->
+<section class="oferta-sec" id="oferta"><div class="wrap">
+  <div class="center"><span class="eyebrow">Oferta</span></div>
+  <h2>Comece a usar o <em>Vetor Print</em></h2>
+  <p class="sub">Assinatura mensal com créditos inclusos e recargas extras quando precisar.</p>
+  <div class="plano">
+    <div class="ph">Plano mensal</div>
+    <div class="pb">
+      <div class="nome">Vetor Print</div>
+      <div class="pr"><span class="rs">R$</span><span class="v" data-preco>37,00</span><span class="m">/mês</span></div>
+      <div class="dia">Menos de R$ 1,25 por dia</div>
+      <ul>
+        <li><b><span data-creditos>150</span> créditos</b> inclusos por mês</li>
+        <li>Todos os estilos artísticos e a vetorização de logos</li>
+        <li>Modos Logo, Foto e Nome/texto</li>
+        <li>Removedor de fundo e versão branca</li>
+        <li>Download em SVG e PNG transparente</li>
+        <li>Recargas extras de créditos quando precisar</li>
+      </ul>
+      <a class="btn full" data-checkout href="https://vetor-print.vercel.app">Quero o Vetor Print agora</a>
+      <p class="mini">Acesso online, direto no navegador.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section class="lilas" id="faq"><div class="wrap">
+  <div class="center"><span class="eyebrow">Dúvidas</span></div>
+  <h2>Perguntas <em>frequentes</em></h2>
+  <div class="faq">
+    <details open><summary>Preciso instalar algum programa?</summary><p>Não. O Vetor Print funciona online, direto no navegador do computador, tablet ou celular.</p></details>
+    <details><summary>Quais arquivos eu baixo?</summary><p>SVG vetorial limpo e PNG transparente em alta resolução, formatos padrão usados nos programas das máquinas a laser. Você também pode baixar a versão branca em SVG para copo escuro.</p></details>
+    <details><summary>Consigo transformar foto de pessoa em gravação?</summary><p>Sim, pelo modo Foto, feito para fotogravação. No modo Logo a foto vira mancha, por isso use o modo certo para cada tipo de imagem.</p></details>
+    <details><summary>E se a logo do cliente vier borrada?</summary><p>O vetor segue o contorno que existe na imagem. Por isso, peça ao cliente a logo original, de preferência com fundo liso, em vez do print do WhatsApp.</p></details>
+    <details><summary>Posso escrever nomes e frases?</summary><p>Sim. Digite o nome ou a frase, escolha uma das fontes e ajuste curvatura e grossura. O arquivo sai em curvas, sem depender da fonte instalada.</p></details>
+    <details><summary>Como funciona a assinatura?</summary><p>A assinatura é de R$ <span data-preco>37,00</span> por mês e inclui <span data-creditos>150</span> créditos. Se precisar de mais, há opção de recargas extras.</p></details>
+    <details><summary>Dúvidas ou suporte?</summary><p>Escreva para <a href="mailto:sarahprintes00@gmail.com">sarahprintes00@gmail.com</a>.</p></details>
+  </div>
+</div></section>
+
+<!-- FINAL -->
+<section class="final" id="final"><div class="wrap">
+  <h2>Sua próxima arte pode ficar pronta em segundos</h2>
+  <p>Envie a logo, a foto ou o nome, escolha o estilo e baixe o arquivo pronto para gravar.</p>
+  <a class="btn" data-checkout href="https://vetor-print.vercel.app">Começar agora por R$ <span data-preco-int>37</span>/mês</a>
+</div></section>
+
+<footer>
+  <div>Vetor Print · Vetorizador para gravação a laser</div>
+  <div>Ferramenta online de preparação de artes. Os resultados dependem da qualidade da imagem enviada e dos ajustes da sua máquina.</div>
+  <div>Contato: <a href="mailto:sarahprintes00@gmail.com">sarahprintes00@gmail.com</a></div>
+  <div><a href="termos/">Termos de Uso</a> · <a href="privacidade/">Política de Privacidade</a></div>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn" data-checkout href="https://vetor-print.vercel.app">Quero o Vetor Print agora · R$ <span data-preco-int>37</span>/mês</a></div>
+
+<script>
+/* Preenche tudo a partir do CONFIG */
+document.querySelectorAll('[data-preco]').forEach(function(e){e.textContent=CONFIG.preco});
+document.querySelectorAll('[data-preco-int]').forEach(function(e){e.textContent=String(CONFIG.preco).split(',')[0]});
+document.querySelectorAll('[data-creditos]').forEach(function(e){e.textContent=CONFIG.creditos});
+/* Link dos botões: checkout do CONFIG + UTM, fbclid e src/sck da URL. Eventos de checkout e compra ficam por conta do checkout. */
+var ckUrl=(function(){try{var u=new URL(CONFIG.checkoutUrl),q=new URLSearchParams(location.search);q.forEach(function(v,k){if(/^(utm_|fbclid$|src$|sck$)/.test(k))u.searchParams.set(k,v);});return u.toString();}catch(e){return CONFIG.checkoutUrl;}})();
+document.querySelectorAll('[data-checkout]').forEach(function(a){a.setAttribute('href',ckUrl);a.addEventListener('click',function(){if(window.fbq)fbq('trackCustom','CliqueCheckout',{value:Number(String(CONFIG.preco).replace(',','.')),currency:'BRL'});});});
+/* Barra fixa no celular: aparece depois do topo e some perto dos blocos de oferta */
+(function(){var s=document.getElementById('sticky'),h=document.querySelector('.hero'),o=document.getElementById('oferta'),f=document.getElementById('final');
+function chk(){var y=window.scrollY,hb=h.offsetTop+h.offsetHeight-120;var hide=false;[o,f].forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight&&r.bottom>0)hide=true;});
+s.classList.toggle('on',y>hb&&!hide);}
+window.addEventListener('scroll',chk,{passive:true});window.addEventListener('resize',chk);chk();})();
+</script>
+</body>
+</html>
