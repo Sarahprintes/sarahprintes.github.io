@@ -11,11 +11,11 @@
  CONFIG: único lugar para trocar preço, âncora, garantia, checkout e pixel.
  Tudo na página é preenchido a partir daqui (data-attributes).
  preco/ancora: R$27,90 com "De R$67" (pedido do Grotinho, 14/12; plano.md).
- checkoutUrl: checkout Wiven do Fazer Falta.
+ checkoutUrl: checkout Kiwify do Fazer Falta.
    Enquanto for '#checkout-pendente', os botões não levam a lugar nenhum.
  pixelId: Meta Pixel 1748081272535603 (Grotinho, 14/12). Vazio = o pixel NÃO carrega.
    Base Meta (init + PageView) + ViewContent 27.90 BRL. Clique nos botões = evento custom CliqueCheckout.
-   Eventos de checkout e compra NÃO ficam aqui: o checkout (Wiven) registra.
+   Eventos de checkout e compra NÃO ficam aqui: a Kiwify registra.
  Caminhos relativos: funciona em vendamais.site/fazer-falta/.
  Imagens: capas e páginas renderizadas dos PDFs finais (capa ilustrativa gerada por IA).
 =====================================================================
@@ -25,7 +25,7 @@ const CONFIG = {
   preco: '27,90',                     // à vista, em reais
   ancora: '67',                       // "De R$67"
   garantiaDias: 7,                    // 7 dias de garantia
-  checkoutUrl: 'https://checkout.wiven.com.br/checkout/cmxp2ng0z00h001px2pf538fw?offer=WO3SJJP&code=direct',  // checkout Wiven (Sarah 15/12)
+  checkoutUrl: 'https://pay.kiwify.com.br/ZVpjdUC',  // checkout Kiwify (Sarah 22/12)
   pixelId: '1748081272535603'         // Meta Pixel Aprenda a Fazer Falta (Grotinho, 14/12)
 };
 </script>
@@ -211,7 +211,7 @@ footer a{color:#fff}
   <div class="oferta">
    <div class="preco"><span class="de">De <s>R$<span data-ancora>67</span></s></span><span class="por">por R$<span data-preco>27,90</span></span><span class="tag">Pagamento único</span></div>
    <p class="avista">Pagamento por cartão ou Pix. Acesso enviado por e-mail depois da confirmação do pagamento.</p>
-   <a class="btn full" href="https://checkout.wiven.com.br/checkout/cmxp2ng0z00h001px2pf538fw?offer=WO3SJJP&code=direct" data-checkout>Quero aprender a fazer falta</a>
+   <a class="btn full" href="https://pay.kiwify.com.br/ZVpjdUC" data-checkout>Quero aprender a fazer falta</a>
    <p class="mini">🔒 Compra segura · <span data-garantia>7</span> dias de garantia</p>
   </div>
  </div>
@@ -353,7 +353,7 @@ footer a{color:#fff}
    <li>Acesso enviado por e-mail depois da confirmação do pagamento</li>
    <li><span data-garantia>7</span> dias de garantia</li>
   </ul>
-  <a class="btn full" href="https://checkout.wiven.com.br/checkout/cmxp2ng0z00h001px2pf538fw?offer=WO3SJJP&code=direct" data-checkout>Quero o guia agora</a>
+  <a class="btn full" href="https://pay.kiwify.com.br/ZVpjdUC" data-checkout>Quero o guia agora</a>
   <p class="mini">🔒 Compra segura · pagamento único</p>
  </div>
 </div></section>
@@ -399,7 +399,7 @@ footer a{color:#fff}
  <div class="card">
   <div class="preco"><span class="de">De <s>R$<span data-ancora>67</span></s></span><span class="por">por R$<span data-preco>27,90</span></span></div>
   <ul><li>Guia de 205 páginas + 3 bônus</li><li>Pagamento único</li><li><span data-garantia>7</span> dias de garantia</li></ul>
-  <a class="btn full" href="https://checkout.wiven.com.br/checkout/cmxp2ng0z00h001px2pf538fw?offer=WO3SJJP&code=direct" data-checkout>Quero o guia agora</a>
+  <a class="btn full" href="https://pay.kiwify.com.br/ZVpjdUC" data-checkout>Quero o guia agora</a>
   <p class="mini">🔒 Compra segura</p>
  </div>
 </div></section>
@@ -415,14 +415,14 @@ footer a{color:#fff}
  <p>Capas com imagem ilustrativa gerada por IA. Este site não faz parte do Facebook ou da Meta.</p>
 </footer>
 
-<div class="sticky" id="sticky"><div class="p"><s>De R$<span data-ancora>67</span></s><b>R$<span data-preco>27,90</span></b></div><a class="btn" href="https://checkout.wiven.com.br/checkout/cmxp2ng0z00h001px2pf538fw?offer=WO3SJJP&code=direct" data-checkout>Quero o guia agora</a></div>
+<div class="sticky" id="sticky"><div class="p"><s>De R$<span data-ancora>67</span></s><b>R$<span data-preco>27,90</span></b></div><a class="btn" href="https://pay.kiwify.com.br/ZVpjdUC" data-checkout>Quero o guia agora</a></div>
 
 <script>
 /* Preenche tudo a partir do CONFIG */
 document.querySelectorAll('[data-preco]').forEach(function(e){e.textContent=CONFIG.preco});
 document.querySelectorAll('[data-ancora]').forEach(function(e){e.textContent=CONFIG.ancora});
 document.querySelectorAll('[data-garantia]').forEach(function(e){e.textContent=CONFIG.garantiaDias});
-/* Repassa UTM, fbclid e src/sck da URL para o checkout. Eventos de checkout e compra ficam por conta do checkout (Wiven). */
+/* Repassa UTM, fbclid e src/sck da URL para o checkout. Eventos de checkout e compra ficam por conta da Kiwify. */
 var ckUrl=(function(){try{var u=new URL(CONFIG.checkoutUrl),q=new URLSearchParams(location.search);q.forEach(function(v,k){if(/^(utm_|fbclid$|src$|sck$)/.test(k))u.searchParams.set(k,v);});return u.toString();}catch(e){return CONFIG.checkoutUrl;}})();
 document.querySelectorAll('[data-checkout]').forEach(function(a){a.setAttribute('href',ckUrl);a.addEventListener('click',function(){if(window.fbq)fbq('trackCustom','CliqueCheckout',{value:Number(String(CONFIG.preco).replace(',','.')),currency:'BRL'});});});
 /* Barra fixa de compra no celular: aparece depois do topo e some perto dos blocos de oferta */
