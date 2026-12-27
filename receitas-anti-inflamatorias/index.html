@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+const CONFIG = {
+  preco: '27,90',
+  ancora: '97',
+  garantiaDias: 7,
+  checkoutUrl: 'https://pay.kiwify.com.br/qnFgP2g', // checkout Kiwify (Construtor, 26/12)
+  pixelId: ''
+};
+</script>
+<script>
+(function () {
+  function numero(v) {
+    var s = String(v).trim();
+    if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.');
+    return Number(s);
+  }
+  function dados() {
+    return {content_name:'500 Receitas Anti-Inflamatórias: Sem Açúcar e Sem Glúten', content_type:'product', value:numero(CONFIG.preco), currency:'BRL'};
+  }
+  if (CONFIG.pixelId) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', CONFIG.pixelId);
+    fbq('track', 'PageView');
+    fbq('track', 'ViewContent', dados());
+  }
+
+  function checkout() {
+    if (!CONFIG.checkoutUrl || CONFIG.checkoutUrl === '#checkout-pendente') return '#checkout-pendente';
+    try {
+      var url = new URL(CONFIG.checkoutUrl, location.href);
+      new URLSearchParams(location.search).forEach(function(v,k) {
+        if (k.indexOf('utm_') === 0 || k === 'fbclid' || k === 'src' || k === 'sck') url.searchParams.set(k,v);
+      });
+      return url.toString();
+    } catch (e) { return CONFIG.checkoutUrl; }
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('[data-preco]').forEach(function(e){e.textContent=CONFIG.preco;});
+    document.querySelectorAll('[data-ancora]').forEach(function(e){e.textContent=CONFIG.ancora;});
+    document.querySelectorAll('[data-garantia]').forEach(function(e){e.textContent=CONFIG.garantiaDias;});
+    var economia = numero(CONFIG.ancora) - numero(CONFIG.preco);
+    document.querySelectorAll('[data-economia]').forEach(function(e){
+      e.hidden = !(economia > 0);
+      e.textContent = 'Economize R$ ' + economia.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+    });
+
+    var aviso = document.getElementById('pending');
+    var avisoTimer;
+    document.querySelectorAll('[data-checkout]').forEach(function(a) {
+      a.setAttribute('href', checkout());
+      a.addEventListener('click', function(ev) {
+        a.setAttribute('href', checkout());
+        if (CONFIG.pixelId && window.fbq) fbq('trackCustom','CliqueCheckout',dados());
+        if (!CONFIG.checkoutUrl || CONFIG.checkoutUrl === '#checkout-pendente') {
+          ev.preventDefault();
+          aviso.hidden = false;
+          clearTimeout(avisoTimer);
+          avisoTimer = setTimeout(function(){aviso.hidden=true;},3000);
+        }
+      });
+    });
+
+    var fim;
+    try { fim = Number(sessionStorage.getItem('receitas-oferta-fim')); } catch(e) {}
+    if (!fim) {
+      fim = Date.now() + 15 * 60 * 1000;
+      try { sessionStorage.setItem('receitas-oferta-fim', String(fim)); } catch(e) {}
+    }
+    var timer = document.getElementById('timer');
+    var clock = document.getElementById('clock');
+    function tick() {
+      var restante = Math.max(0, Math.ceil((fim-Date.now())/1000));
+      if (!restante) {
+        timer.hidden = true;
+        clearInterval(intervalo);
+        return;
+      }
+      clock.textContent = String(Math.floor(restante/60)).padStart(2,'0') + ':' + String(restante%60).padStart(2,'0');
+    }
+    var intervalo = setInterval(tick,1000);
+    tick();
+
+    var sticky=document.getElementById('sticky');
+    var hero=document.getElementById('inicio');
+    var ocultar=['oferta','final','rodape'].map(function(id){return document.getElementById(id);});
+    function atualizarBarra() {
+      var passou=hero.getBoundingClientRect().bottom <= 0;
+      var esconder=ocultar.some(function(el){
+        var r=el.getBoundingClientRect();
+        return r.top < window.innerHeight && r.bottom > 0;
+      });
+      var mostrar=passou && !esconder;
+      sticky.classList.toggle('on',mostrar);
+      sticky.inert=!mostrar;
+      sticky.setAttribute('aria-hidden',String(!mostrar));
+    }
+    window.addEventListener('scroll',atualizarBarra,{passive:true});
+    window.addEventListener('resize',atualizarBarra);
+    atualizarBarra();
+  });
+})();
+</script>
+<meta name="robots" content="noindex, nofollow">
+<title>500 Receitas Anti-Inflamatórias: Sem Açúcar e Sem Glúten</title>
+<meta name="description" content="Comece 2027 mais leve com mais de 500 receitas anti-inflamatórias, sem açúcar e sem glúten, e 5 bônus grátis.">
+<meta name="theme-color" content="#134430">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Playfair Display';src:url('fonts/playfair.woff') format('woff');font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('fonts/playfair-italic.woff') format('woff');font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Inter';src:url('fonts/inter.woff') format('woff');font-weight:100 900;font-style:normal;font-display:swap}
+:root{--green:#1B5E43;--dark:#134430;--cream:#FAF8F3;--terra:#C97A3E;--white:#fff;--ink:#24352c;--muted:#526158;--line:#e5e2d6;--sage:#e9efe5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit}
+.wrap{width:min(1160px,calc(100% - 64px));margin-inline:auto}
+h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;font-weight:600;letter-spacing:-.025em;line-height:1.13}
+h2{font-size:clamp(32px,4vw,48px);color:var(--dark)}
+h3{font-size:23px;color:var(--dark)}
+em{font-style:italic;color:#b56530}
+p{text-wrap:pretty}
+section{padding:88px 0}
+.topbar{background:var(--dark);color:#fff;font-size:13px;min-height:42px;display:flex;align-items:center}
+.topbar .wrap{display:flex;justify-content:center;align-items:center;gap:18px;padding:8px 0}
+.topbar strong{font-weight:700;color:#f4d4a8}
+.timer{display:inline-flex;align-items:center;gap:7px;border-left:1px solid rgba(255,255,255,.25);padding-left:18px;white-space:nowrap}
+.timer b{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.12);padding:2px 8px;border-radius:6px;font-size:13px}
+.timer svg{width:15px;height:15px}
+header.brandbar{border-bottom:1px solid var(--line)}
+.brandbar .wrap{height:66px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:21px;color:var(--dark);letter-spacing:-.02em}
+.brand svg{width:29px;height:29px}
+.brandbar nav{display:flex;gap:30px;align-items:center;font-size:13px;font-weight:600}
+.brandbar nav a{text-decoration:none}
+.brandbar nav a:hover{color:var(--green);text-decoration:underline}
+.hero{padding:48px 0 52px;background:radial-gradient(ellipse at 85% 40%,#e8eee1 0,transparent 55%),var(--cream);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:30px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:16px;line-height:1.4}
+.eyebrow:before{content:"";width:24px;height:1px;background:var(--terra)}
+.hero .eyebrow{background:#edf0e5;border:1px solid #dce5d5;border-radius:100px;padding:6px 13px;margin-bottom:20px}
+.hero .eyebrow:before{width:7px;height:7px;border-radius:50%;background:var(--terra)}
+h1{font-size:clamp(40px,4.45vw,59px);color:var(--dark);letter-spacing:-.04em;line-height:1.06;margin-bottom:20px}
+.hero-sub{font-size:17px;line-height:1.6;color:var(--muted);max-width:570px;margin-bottom:22px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px;list-style:none}
+.badges li{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:100px;padding:6px 11px;font-size:12px;font-weight:600;line-height:1.3}
+.badges svg{width:14px;height:14px;color:var(--green)}
+.price{display:flex;align-items:center;gap:14px;margin-bottom:15px}
+.old{font-size:15px;color:var(--muted);line-height:1.25}
+.old del{display:block;font-size:18px}
+.new{font-family:'Playfair Display',Georgia,serif;font-size:46px;line-height:1;font-weight:700;color:var(--dark);letter-spacing:-.04em}
+.new small{font-size:21px;letter-spacing:0;margin-right:3px;font-weight:600}
+.price-note{font-size:12px;line-height:1.4;color:var(--muted);border-left:1px solid #d8d8ca;padding-left:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:#b9652e;color:#fff;text-decoration:none;font-weight:700;font-size:16px;line-height:1.25;padding:17px 28px;border-radius:12px;box-shadow:0 8px 18px rgba(160,83,35,.18);transition:background .2s,transform .2s;text-align:center;border:1px solid transparent}
+.btn:hover{background:#a65322;transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d9a36c;outline-offset:4px}
+.btn svg{width:19px;height:19px;flex:none}
+.hero .btn{width:100%;max-width:430px}
+.micro{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:13px;font-size:12px;color:var(--muted);line-height:1.4}
+.micro span{display:inline-flex;align-items:center;gap:5px}
+.micro svg{width:15px;height:15px;color:var(--green)}
+.visual{position:relative;height:570px;container-type:inline-size}
+.visual-bg{position:absolute;inset:25px 18px 30px 30px;background:#dce5d5;border-radius:48% 48% 28px 28px}
+.visual-bg:after{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.7);border-radius:inherit}
+.book{position:absolute;z-index:3;width:64%;aspect-ratio:3/4.05;left:19%;top:5%;transform:rotate(-4deg);background:linear-gradient(115deg,#103c2b,#1b5e43 55%,#164d37);color:#fffaf0;border-radius:5px 12px 12px 5px;padding:5.5% 4.5% 4%;box-shadow:-5px 3px 0 #0d3525,-8px 4px 0 #e8dfca,18px 25px 35px rgba(19,50,32,.25);display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+.book:before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(255,255,255,.16),rgba(0,0,0,.08));z-index:2}
+.book:after{content:"";position:absolute;inset:9px;border:1px solid rgba(255,255,255,.28);border-radius:3px 7px 7px 3px;pointer-events:none}
+.book-top{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#f0d5ad;font-weight:600;margin-bottom:8px;line-height:1.3}
+.book-number{font-family:'Playfair Display',Georgia,serif;font-size:76px;line-height:.9;letter-spacing:-.06em;font-weight:600}
+.book-title{font-family:'Playfair Display',Georgia,serif;font-size:34px;line-height:1.02;letter-spacing:-.035em;margin-top:5px}
+.book-sub{font-size:11px;letter-spacing:.04em;margin:11px 0 13px;color:#f5e8d2;line-height:1.3}
+.book-photo{width:100%;flex:1;min-height:0;object-fit:cover;object-position:center 48%;border-radius:120px 120px 5px 5px}
+.mini{position:absolute;width:34%;aspect-ratio:3/4.1;border-radius:4px 9px 9px 4px;padding:15px 12px 12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:10px 18px 28px rgba(25,45,30,.22);overflow:hidden;z-index:2;text-align:left}
+.mini small{font-size:9px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;line-height:1.3}
+.mini strong{font-family:'Playfair Display',Georgia,serif;font-size:22px;line-height:1.05;letter-spacing:-.03em;margin:7px 0 10px}
+.mini img{width:100%;height:43%;object-fit:cover;border-radius:4px;margin-top:auto}
+.mini.left{left:1%;top:25%;transform:rotate(-14deg);background:#f0dfc7;color:#593c26}
+.mini.right{right:0;top:39%;transform:rotate(11deg);background:#fffdf7;color:var(--dark);z-index:4}
+.mini .mini-icon{width:38px;height:38px;margin-top:auto}
+.visual-tag{position:absolute;z-index:5;bottom:1%;left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:100px;padding:11px 20px;display:flex;align-items:center;gap:10px;white-space:nowrap;box-shadow:0 10px 25px rgba(20,50,30,.12);font-size:13px;font-weight:700;color:var(--dark)}
+.visual-tag svg{width:20px;height:20px;color:var(--terra)}
+.strip{background:var(--dark);color:#f8f4e9;padding:19px 0}
+.strip .wrap{display:flex;justify-content:space-between;gap:18px;font-size:13px;font-weight:500}
+.strip span{display:flex;align-items:center;gap:9px}
+.strip svg{width:19px;height:19px;color:#e5b98d}
+.head{text-align:center;max-width:740px;margin:0 auto 44px}
+.lead{font-size:17px;color:var(--muted);margin-top:17px}
+.pain-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.pain{grid-column:span 2;background:#fff;border:1px solid var(--line);border-radius:18px;padding:27px}
+.pain:nth-child(4){grid-column:2/span 2}
+.pain:nth-child(4),.pain:nth-child(5){grid-column:auto}
+.pain:nth-child(4){grid-column:1/span 3}
+.pain:nth-child(5){grid-column:4/span 3}
+.icon{width:44px;height:44px;border-radius:13px;background:#f5ebdf;color:#ad6130;display:flex;align-items:center;justify-content:center;margin-bottom:17px;flex:none}
+.icon svg{width:23px;height:23px}
+.pain h3{font-size:22px;margin-bottom:9px}
+.pain p{color:var(--muted);font-size:15px}
+.turn{text-align:center;margin:35px auto 0;max-width:760px;font-family:'Playfair Display',Georgia,serif;font-size:25px;line-height:1.4;color:var(--dark)}
+.white{background:#fff}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:1000px;margin:auto}
+.comp{padding:38px;border-radius:22px}
+.comp.bad{background:var(--cream);border:1px solid var(--line)}
+.comp.good{background:var(--green);color:#fff;box-shadow:0 18px 35px rgba(19,68,48,.12)}
+.comp h3{font-size:29px;margin-bottom:25px}
+.comp.good h3{color:#fff}
+.comp ul{list-style:none;display:grid;gap:18px}
+.comp li{display:flex;gap:13px;align-items:flex-start}
+.mark{width:25px;height:25px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:1px;font-size:13px;font-weight:700}
+.bad .mark{background:#eadfd3;color:#8b5a3d}
+.good .mark{background:#fff;color:var(--green)}
+.guide-top{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center;margin-bottom:38px}
+.gallery{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;height:370px}
+.gallery img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.gallery>img{border-radius:150px 150px 18px 18px}
+.gallery-side{display:grid;grid-template-rows:1fr 1fr;gap:12px;min-height:0}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 21px}
+.cat .icon{background:var(--sage);color:var(--green);width:40px;height:40px;margin-bottom:14px}
+.cat h3{font-size:21px;margin-bottom:8px}
+.cat p{font-size:14px;color:var(--muted);line-height:1.55}
+.cat.cta-cat{background:#f1e3d2;border-color:#ead5bd;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.cat.cta-cat .btn{padding:12px 16px;font-size:13px;width:100%;margin-top:15px;gap:6px}
+.center-cta{text-align:center;margin-top:38px}
+.bonus-section{background:#edf0e6}
+.bonus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bonus{background:#fff;border:1px solid #dfe4d6;border-radius:18px;padding:22px;display:flex;gap:17px;align-items:flex-start}
+.bonus-cover{width:76px;min-height:108px;align-self:stretch;border-radius:4px 8px 8px 4px;background:var(--green);color:#fff8e9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 7px;flex:none;box-shadow:inset 4px 0 0 rgba(0,0,0,.13),3px 4px 8px rgba(0,0,0,.08);text-align:center}
+.bonus-cover svg{width:28px;height:28px}
+.bonus-cover span{font-size:9px;font-weight:700;letter-spacing:.1em}
+.bonus:nth-child(3n+2) .bonus-cover{background:#b96e3d}
+.bonus:nth-child(3n) .bonus-cover{background:#134430}
+.free{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--green);background:var(--sage);padding:3px 8px;border-radius:100px;margin-bottom:8px;line-height:1.4}
+.bonus h3{font-size:20px;margin-bottom:7px;line-height:1.2}
+.bonus p{font-size:13.5px;color:var(--muted);line-height:1.5}
+.audience{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
+.audience-photo{position:relative}
+.audience-photo>img{width:100%;height:510px;object-fit:cover;border-radius:220px 220px 22px 22px}
+.audience-caption{position:absolute;bottom:22px;left:22px;right:22px;background:rgba(250,248,243,.96);padding:18px 22px;border-radius:14px;font-family:'Playfair Display',Georgia,serif;font-size:22px;line-height:1.25;color:var(--dark)}
+.for-list{list-style:none;display:grid;gap:12px;margin:25px 0 30px}
+.for-list li{display:flex;gap:12px;align-items:flex-start}
+.for-list svg{width:20px;height:20px;color:var(--green);flex:none;margin-top:4px}
+.steps{display:grid;gap:0;border-top:1px solid var(--line)}
+.step{display:flex;gap:17px;padding:17px 0;border-bottom:1px solid var(--line)}
+.step-num{font-family:'Playfair Display',Georgia,serif;font-size:25px;color:var(--terra);line-height:1.2}
+.step h3{font-family:Inter,sans-serif;font-size:16px;letter-spacing:0;line-height:1.4;margin-bottom:4px}
+.step p{font-size:14px;color:var(--muted);line-height:1.5}
+.offer-section{background:var(--dark);color:#fff}
+.offer{display:grid;grid-template-columns:1.1fr .9fr;background:#fff;color:var(--ink);border-radius:26px;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,.16)}
+.offer-list{padding:44px}
+.offer-list h2{font-size:36px;margin-bottom:12px}
+.offer-list>p{color:var(--muted);margin-bottom:24px}
+.includes{list-style:none;display:grid;gap:11px;font-size:14px}
+.includes li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.includes svg{width:18px;height:18px;color:var(--green);flex:none;margin-top:1px}
+.includes li:first-child{font-weight:700;font-size:16px;padding-bottom:13px;border-bottom:1px solid var(--line);margin-bottom:3px}
+.offer-buy{background:#f7f0e5;padding:44px 36px;display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center}
+.offer-buy .tag{font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:#9e5428;margin-bottom:20px}
+.offer-buy .old{font-size:18px}
+.offer-buy .old del{display:inline}
+.offer-buy .new{font-size:76px;margin:10px 0 8px}
+.offer-buy .new small{font-size:28px}
+.offer-buy .once{font-weight:600;margin-bottom:25px;color:var(--dark)}
+.offer-buy .btn{width:100%;padding-inline:15px}
+.offer-buy ul{list-style:none;margin-top:24px;display:grid;gap:10px;font-size:13px;color:var(--muted)}
+.save{display:inline-block;background:#e2ecdc;color:var(--dark);font-size:12px;font-weight:700;border-radius:100px;padding:5px 12px;margin-bottom:12px}
+.guarantee{display:flex;align-items:center;justify-content:center;gap:38px;max-width:900px;margin:auto}
+.seal{width:145px;height:145px;border-radius:50%;background:var(--green);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;border:7px solid #e3ebdd;box-shadow:0 0 0 1px #cbd9c5;text-align:center;line-height:1}
+.seal b{font-family:'Playfair Display',Georgia,serif;font-size:57px}
+.seal>span{font-size:11px;text-transform:uppercase;letter-spacing:.12em;margin-top:5px}
+.guarantee h2{font-size:38px;margin-bottom:14px}
+.guarantee p{color:var(--muted)}
+.faq{max-width:800px;margin:auto;display:grid;gap:11px}
+details{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:20px 23px;font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:18px;line-height:1.4}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:23px;font-weight:400;color:var(--green);line-height:1}
+details[open] summary:after{content:"−"}
+details p{padding:0 23px 21px;color:var(--muted);font-size:15px}
+.final{background:var(--green);color:#fff;text-align:center}
+.final h2{color:#fff;max-width:800px;margin:0 auto 18px}
+.final em{color:#f1c99f}
+.final p{max-width:620px;margin:0 auto 28px;color:#edf2e9;font-size:17px}
+.final .final-price{font-size:20px;color:#fff;margin-bottom:20px}
+.final del{opacity:.8;margin-right:8px;font-size:16px}
+footer{background:#103b2b;color:#d5dfd6;padding:38px 0 32px;font-size:12px;line-height:1.7;text-align:center}
+footer .brand{justify-content:center;color:#fff;margin-bottom:18px}
+footer p{max-width:850px;margin:0 auto 10px}
+footer a{color:#fff;text-underline-offset:3px}
+.footer-links{display:flex;justify-content:center;gap:22px;margin:18px 0;font-size:13px}
+.sticky{display:none}
+.pending{position:fixed;z-index:100;bottom:90px;left:50%;transform:translateX(-50%);background:var(--dark);color:white;padding:12px 18px;border-radius:10px;width:max-content;max-width:calc(100% - 32px);font-size:14px;text-align:center;box-shadow:0 8px 25px #0003}
+.pending[hidden]{display:none}
+@media(max-width:1000px){
+ .wrap{width:min(100% - 40px,760px)}
+ .hero-grid{grid-template-columns:1fr 1fr;gap:15px}
+ h1{font-size:43px}
+ .visual{height:450px}
+ .book-number{font-size:57px}.book-title{font-size:27px}
+ .mini{padding:12px 9px}.mini strong{font-size:17px}
+ .bonus{flex-direction:column}.bonus-cover{width:65px;min-height:75px}
+ .categories{grid-template-columns:repeat(2,1fr)}
+ .pain{grid-column:span 3!important}
+ .strip .wrap{flex-wrap:wrap;justify-content:center}
+}
+@media(max-width:700px){
+ .wrap{width:calc(100% - 36px)}
+ section{padding:56px 0}
+ h2{font-size:32px}
+ .head{margin-bottom:28px}
+ .lead{font-size:15px;margin-top:12px}
+ .topbar{font-size:11px;min-height:34px;line-height:1.3}
+ .topbar .wrap{width:calc(100% - 20px);gap:7px;padding:7px 0;justify-content:space-between}
+ .timer{padding-left:7px;gap:4px}
+ .timer svg{display:none}
+ .timer b{padding:2px 5px;font-size:11px}
+ .timer .timer-label{display:none}
+ .brandbar{display:none}
+ .hero{padding:22px 0 30px}
+ .hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .hero-copy{display:contents}
+ .hero .eyebrow{order:1;align-self:flex-start;font-size:10px;padding:4px 10px;margin-bottom:12px;letter-spacing:.08em}
+ h1{order:2;font-size:35px;line-height:1.08;margin-bottom:12px;letter-spacing:-.035em}
+ .hero-sub{order:3;font-size:14px;line-height:1.5;margin-bottom:13px}
+ .badges{order:4;gap:5px;margin-bottom:16px}
+ .badges li{font-size:10.5px;padding:4px 8px;gap:4px}
+ .badges svg{width:11px;height:11px}
+ .hero-visual{order:5;height:245px;margin:0 0 12px}
+ .hero-visual .visual-bg{inset:0 8px 0;border-radius:120px 120px 18px 18px}
+ .hero-visual .book{width:158px;height:226px;left:50%;top:9px;margin-left:-79px;padding:15px 13px 12px;border-radius:4px 8px 8px 4px}
+ .hero-visual .book-top{font-size:6.5px;margin-bottom:4px;letter-spacing:.12em}
+ .hero-visual .book-number{font-size:39px}
+ .hero-visual .book-title{font-size:18px;margin-top:2px}
+ .hero-visual .book-sub{font-size:6.5px;margin:5px 0 7px}
+ .hero-visual .book-photo{border-radius:60px 60px 3px 3px}
+ .hero-visual .book:after{inset:5px}
+ .hero-visual .mini{width:103px;height:145px;padding:11px 9px}
+ .hero-visual .mini.left{left:5px;top:55px}
+ .hero-visual .mini.right{right:5px;top:66px}
+ .hero-visual .mini small{font-size:6.5px}
+ .hero-visual .mini strong{font-size:14px;margin:5px 0 7px}
+ .hero-visual .mini-icon{width:24px;height:24px}
+ .hero-visual .visual-tag{display:none}
+ .hero-purchase{order:6}
+ .price{justify-content:center;gap:12px;margin-bottom:11px}
+ .old{font-size:12px;text-align:right}
+ .old del{font-size:15px}
+ .new{font-size:39px}
+ .new small{font-size:18px}
+ .price-note{font-size:11px;padding-left:12px}
+ .hero .btn{max-width:none;padding:14px 18px;font-size:15px}
+ .micro{justify-content:center;gap:5px 12px;font-size:10.5px;margin-top:10px}
+ .micro svg{width:13px;height:13px}
+ .strip{padding:15px 0}
+ .strip .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .strip span{font-size:11px;line-height:1.35}
+ .pain-grid{display:grid;grid-template-columns:1fr;gap:10px}
+ .pain,.pain:nth-child(n){grid-column:auto!important;padding:18px;display:grid;grid-template-columns:38px 1fr;column-gap:13px}
+ .pain .icon{width:38px;height:38px;margin:0;grid-row:span 2;border-radius:10px}
+ .pain h3{font-size:19px;margin-bottom:5px}
+ .pain p{font-size:14px}
+ .turn{font-size:21px;margin-top:25px}
+ .compare{grid-template-columns:1fr;gap:13px}
+ .comp{padding:25px 22px}
+ .comp h3{font-size:25px;margin-bottom:18px}
+ .comp ul{gap:13px;font-size:14px}
+ .guide-top{grid-template-columns:1fr;gap:25px;margin-bottom:25px}
+ .gallery{height:245px;gap:8px}
+ .gallery-side{gap:8px}
+ .gallery>img{border-radius:100px 100px 14px 14px}
+ .categories{gap:10px}
+ .cat{padding:18px 14px}
+ .cat h3{font-size:19px}
+ .cat p{font-size:13px}
+ .bonus-grid{grid-template-columns:1fr;gap:10px}
+ .bonus{flex-direction:row;padding:16px;gap:15px}
+ .bonus-cover{width:64px;min-height:94px}
+ .bonus h3{font-size:20px}
+ .bonus p{font-size:13px}
+ .center-cta{margin-top:28px}
+ .center-cta .btn,.final .btn{width:100%;padding:16px 15px}
+ .audience{grid-template-columns:1fr;gap:28px}
+ .audience-photo>img{height:310px;border-radius:150px 150px 18px 18px}
+ .audience-caption{bottom:14px;left:14px;right:14px;font-size:19px;padding:13px 16px}
+ .offer-section{padding:40px 0}
+ .offer{grid-template-columns:1fr;border-radius:20px}
+ .offer-list{padding:28px 22px}
+ .offer-list h2{font-size:31px}
+ .offer-buy{padding:30px 22px}
+ .offer-buy .new{font-size:65px}
+ .guarantee{flex-direction:column;text-align:center;gap:25px}
+ .seal{width:120px;height:120px}
+ .seal b{font-size:47px}
+ .guarantee h2{font-size:32px}
+ .guarantee p{font-size:15px}
+ summary{padding:17px 16px;font-size:14px}
+ details p{padding:0 16px 17px;font-size:14px}
+ .final p{font-size:15px}
+ footer{padding-bottom:32px}
+ .sticky{position:fixed;z-index:50;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.98);border-top:1px solid var(--line);box-shadow:0 -6px 22px rgba(20,40,30,.12);transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+ .sticky.on{transform:translateY(0);visibility:visible}
+ .sticky-price{line-height:1.2;white-space:nowrap}
+ .sticky-price del{display:block;font-size:11px;color:var(--muted)}
+ .sticky-price strong{font-size:21px;color:var(--dark)}
+ .sticky .btn{flex:1;padding:12px 10px;font-size:13px;gap:7px;box-shadow:none}
+}
+@media(max-width:360px){
+ h1{font-size:31px}
+ .topbar{font-size:10px}
+ .categories{grid-template-columns:1fr}
+ .hero-visual .mini{width:85px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Ajustes de composição das capas */
+.book-title{white-space:nowrap}
+.visual .book{left:21%;width:59%;top:3%}
+.visual .book-number{font-size:70px}
+.visual .book-title{font-size:30px}
+.visual .mini{width:36%;z-index:4}
+.visual .mini.left{left:-1%;top:auto;bottom:12%;transform:rotate(-10deg)}
+.visual .mini.right{right:-1%;top:auto;bottom:15%;transform:rotate(10deg)}
+.visual .mini strong{font-size:20px}
+.old{white-space:nowrap}
+.old del{display:inline}
+@media(min-width:701px) and (max-width:1000px){
+ .visual .book-title{font-size:24px}
+ .visual .mini strong{font-size:16px}
+}
+@media(max-width:700px){
+ .topbar .wrap{justify-content:center;text-align:center;gap:6px}
+ .topbar>div:first-child{flex:0 1 auto}
+ .hero-visual .book{width:174px;margin-left:-87px;left:50%;height:228px;top:7px}
+ .hero-visual .book-title{font-size:18px}
+ .hero-visual .book-number{font-size:39px}
+ .hero-visual .mini{width:112px;height:137px;padding:10px 8px}
+ .hero-visual .mini.left{left:0;top:auto;bottom:8px}
+ .hero-visual .mini.right{right:0;top:auto;bottom:8px}
+ .hero-visual .mini strong{font-size:13px;margin:4px 0 5px}
+ .badges{gap:4px}
+ .badges li{padding:4px 7px}
+}
+@media(max-width:360px){
+ .hero-visual .book{width:158px;margin-left:-79px}
+ .hero-visual .book-title{font-size:16px}
+ .hero-visual .mini{width:88px}
+ .hero-visual .mini strong{font-size:11px}
+}
+
+.book-number,.visual .book-number{line-height:1.08}
+.book-title,.visual .book-title{margin-top:3px}
+@media(max-width:700px){
+ .topbar{font-size:10.5px}
+ .topbar .wrap{width:100%;padding:7px 12px;flex-wrap:wrap;justify-content:center;gap:3px 8px}
+ .topbar .timer{border-left:0;padding-left:0}
+ .topbar .timer:before{content:"";display:none}
+ .hero-visual .mini{width:108px;height:126px}
+ .hero-visual .mini.left,.hero-visual .mini.right{bottom:3px}
+}
+@media(min-width:701px){
+ .visual .mini{width:34%}
+ .visual .mini.left{bottom:10%}
+ .visual .mini.right{bottom:12%}
+}
+
+.seal b{display:block;line-height:1.15;padding:0 4px}
+.bonus-cover span{white-space:nowrap;letter-spacing:.03em;font-size:8px}
+@media(max-width:700px){
+ .topbar{font-size:10px}
+ .topbar .wrap{flex-wrap:nowrap;padding:7px 10px;gap:6px}
+ .topbar>div:first-child{text-align:center;min-width:0}
+ .topbar .timer{border-left:1px solid rgba(255,255,255,.25);padding-left:6px;flex:none}
+ .cat.cta-cat .btn{font-size:12px;padding:10px 8px}
+ .cat.cta-cat .btn svg{display:none}
+ .eyebrow{letter-spacing:.08em}
+ .offer-buy .tag{line-height:1.5}
+}
+
+.chapter{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a65322;margin-bottom:5px}
+@media(min-width:1001px){
+ .bonus-grid{display:flex;flex-wrap:wrap;justify-content:center}
+ .bonus{width:calc((100% - 32px)/3)}
+ .bonus:nth-child(n+4){width:calc((100% - 16px)/2)}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+ <div><strong>Oferta de Virada de Ano</strong> · Desconto especial por tempo limitado</div>
+ <div class="timer" id="timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="timer-label">Aproveite:</span><b id="clock" role="timer" aria-label="Contagem regressiva">15:00</b></div>
+</div></div>
+<header class="brandbar"><div class="wrap">
+ <a class="brand" href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4C10 3 4 8 4 14c0 4 3 6 6 6 7 0 10-8 10-16Z"/><path d="M4 21 15 10"/></svg>500 Receitas Anti-Inflamatórias: Sem Açúcar e Sem Glúten</a>
+ <nav aria-label="Navegação da página"><a href="#guia">O guia</a><a href="#bonus">Bônus</a><a href="#duvidas">Dúvidas</a><a href="#oferta">Ver oferta</a></nav>
+</div></header>
+
+<main>
+<section class="hero" id="inicio"><div class="wrap hero-grid">
+ <div class="hero-copy">
+  <div class="eyebrow">Comece 2027 mais leve</div>
+  <h1>Cansada de acordar inchada, sem energia e <em>presa em dietas?</em></h1>
+  <p class="hero-sub">Desinche em janeiro comendo bem de verdade. São <strong>mais de 500 receitas anti-inflamatórias</strong>, sem açúcar e sem glúten, feitas com ingredientes que você encontra no mercado e na feira.</p>
+  <ul class="badges">
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Sem Açúcar</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Sem Glúten</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Receitas Rápidas</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Ingredientes do Brasil</li>
+  </ul>
+  <div class="hero-purchase">
+   <div class="price"><div class="old">De <del>R$ <span data-ancora>97</span></del></div><div class="new"><small>R$</small><span data-preco>27,90</span></div><div class="price-note">Pagamento único<br>+ 5 bônus grátis</div></div>
+   <a class="btn" href="https://pay.kiwify.com.br/qnFgP2g" data-checkout>Quero as 500 receitas agora<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   <div class="micro"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Acesso imediato por e-mail depois da confirmação do pagamento</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Garantia de <span data-garantia>7</span> dias</span></div>
+  </div>
+ </div>
+ <div class="visual hero-visual" role="img" aria-label="Capa ilustrativa do guia 500 Receitas Anti-Inflamatórias: Sem Açúcar e Sem Glúten acompanhada de bônus">
+ <div class="visual-bg"></div>
+ <div class="mini left"><small>Bônus 01</small><strong>Cardápio Semanal de 7 Dias</strong><img src="images/cafe-da-manha.webp" alt="" width="601" height="901"></div>
+ <div class="book"><div class="book-top">Guia digital de receitas</div><div class="book-number">500</div><div class="book-title">Receitas<br>Anti-Inflamatórias</div><div class="book-sub">Sem Açúcar e Sem Glúten</div><img class="book-photo" src="images/prato-frango.webp" alt="" width="600" height="900" loading="lazy"></div>
+ <div class="mini right"><small>Bônus 04</small><strong>25 Molhos, Temperos e Caldos Base</strong><img src="images/ingredientes.webp" alt="" width="735" height="490"></div>
+ <div class="visual-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8C5 8 5 2 9 4c2 1 3 4 3 4Zm0 0c7 0 7-6 3-4-2 1-3 4-3 4Z"/></svg> Guia principal + 5 bônus grátis</div>
+ </div>
+</div></section>
+
+<div class="strip"><div class="wrap">
+ <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 21h8M8 7c0-2 2-2 2-4m4 4c0-2 2-2 2-4"/></svg>Mais de 500 receitas</span>
+ <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8C5 8 5 2 9 4c2 1 3 4 3 4Zm0 0c7 0 7-6 3-4-2 1-3 4-3 4Z"/></svg>5 bônus inclusos</span>
+ <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4C10 3 4 8 4 14c0 4 3 6 6 6 7 0 10-8 10-16Z"/><path d="M4 21 15 10"/></svg>Ingredientes do dia a dia</span>
+ <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Leia no celular, tablet ou computador</span>
+</div></div>
+
+<section id="dores"><div class="wrap">
+ <div class="head"><div class="eyebrow">Você não precisa começar mais uma dieta</div><h2>Isso soa familiar?</h2><p class="lead">Depois das festas de fim de ano, dá vontade de retomar o cuidado com a alimentação. Mas, na correria, nem sempre é fácil saber por onde começar.</p></div>
+ <div class="pain-grid"><article class="pain"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 21h8M8 7c0-2 2-2 2-4m4 4c0-2 2-2 2-4"/></svg></div><h3>Barriga estufada depois de comer</h3><p>Você termina a refeição e fica com aquela sensação de inchaço e peso, mesmo tentando fazer escolhas melhores.</p></article><article class="pain"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg></div><h3>Cansaço mesmo depois de dormir</h3><p>O despertador toca e você já acorda sem disposição, com a sensação de que o dia começou difícil.</p></article><article class="pain"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16V11H4v10ZM4 15c3 2 5-2 8 0s5-2 8 0M12 11V7m0-4v1"/></svg></div><h3>Vontade de doce no meio da tarde</h3><p>Chega o meio da tarde e bate a vontade de comer alguma coisa doce. Sem uma opção à mão, vai o que aparecer.</p></article><article class="pain"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 7a7 7 0 0 1 12-1l2 6M4 12l2 6a7 7 0 0 0 12-1"/></svg></div><h3>Dietas que duram só três dias</h3><p>Você começa animada na segunda-feira, mas a comida sem graça e as proibições fazem você desistir logo.</p></article><article class="pain"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Pouco tempo para cozinhar</h3><p>Entre trabalho, casa e família, não sobra tempo para receitas complicadas ou ingredientes difíceis de encontrar.</p></article></div>
+ <p class="turn">Às vezes, o que falta não é força de vontade.<br><em>É ter ideias gostosas e práticas para cada dia.</em></p>
+</div></section>
+
+<section class="white" id="comparativo"><div class="wrap">
+ <div class="head"><div class="eyebrow">Uma virada possível</div><h2>Comer bem pode ser simples<br>e continuar sendo gostoso</h2><p class="lead">A alimentação anti-inflamatória dá espaço a alimentos frescos e variados, como verduras, legumes, frutas, azeite e temperos naturais.</p></div>
+ <div class="compare">
+  <div class="comp bad"><h3>Dietas restritivas extremas</h3><ul>
+   <li><span class="mark">×</span><span>Passar fome e pular refeições para seguir regras rígidas.</span></li>
+   <li><span class="mark">×</span><span>Cortar quase tudo o que você gosta de comer.</span></li>
+   <li><span class="mark">×</span><span>Alternar entre controle exagerado e abandono, no efeito sanfona.</span></li>
+   <li><span class="mark">×</span><span>Preparar uma comida diferente da do resto da família.</span></li>
+  </ul></div>
+  <div class="comp good"><h3>Alimentação anti-inflamatória prática</h3><ul>
+   <li><span class="mark">✓</span><span>Pratos saborosos e variados para todas as refeições.</span></li>
+   <li><span class="mark">✓</span><span>Ingredientes acessíveis, da feira e do mercado do bairro.</span></li>
+   <li><span class="mark">✓</span><span>Uma rotina sustentável, que você adapta ao seu ritmo.</span></li>
+   <li><span class="mark">✓</span><span>Receitas para compartilhar e buscar mais leveza no dia a dia.</span></li>
+  </ul></div>
+ </div>
+</div></section>
+
+<section id="guia"><div class="wrap">
+ <div class="guide-top">
+  <div class="gallery"><img src="images/prato-frango.webp" alt="Prato com frango, abacate, tomate e folhas verdes" loading="lazy" width="600" height="900"><div class="gallery-side"><img src="images/cafe-da-manha.webp" alt="Tigelas de café da manhã com frutas e sementes" loading="lazy" width="601" height="901"><img src="images/sobremesa.webp" alt="Bolo com frutas vermelhas" loading="lazy" width="900" height="614"></div></div>
+  <div><div class="eyebrow">O guia principal</div><h2>Mais de 500 receitas para tirar a dúvida do <em>“o que vou comer hoje?”</em></h2><p class="lead">Do café da manhã à sobremesa, escolha o que combina com o seu dia. O <strong>500 Receitas Anti-Inflamatórias: Sem Açúcar e Sem Glúten</strong> reúne preparações sem açúcar e sem glúten, organizadas em 8 capítulos.</p><p class="lead">Use o guia para variar o cardápio, preparar marmitas ou encontrar uma ideia rápida quando o tempo estiver curto.</p></div>
+ </div>
+ <div class="categories"><article class="cat"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></div><div class="chapter">Capítulo 1</div><h3>Cafés da Manhã</h3><p>Ideias para variar a primeira refeição do dia e começar a manhã com sabor.</p></article><article class="cat"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 3-3 9 0 10"/></svg></div><div class="chapter">Capítulo 2</div><h3>Almoços Práticos</h3><p>Pratos completos para o dia a dia, com arroz, feijão, legumes, verduras e proteínas.</p></article><article class="cat"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg></div><div class="chapter">Capítulo 3</div><h3>Jantares Leves</h3><p>Ideias saborosas para fechar o dia com uma refeição simples e bem temperada.</p></article><article class="cat"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 21h8M8 7c0-2 2-2 2-4m4 4c0-2 2-2 2-4"/></svg></div><div class="chapter">Capítulo 4</div><h3>Sopas e Caldos</h3><p>Receitas quentinhas com legumes e ingredientes da feira, boas para preparar e guardar.</p></article><article class="cat"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4C10 3 4 8 4 14c0 4 3 6 6 6 7 0 10-8 10-16Z"/><path d="M4 21 15 10"/></svg></div><div class="chapter">Capítulo 5</div><h3>Saladas e Molhos</h3><p>Combinações de folhas, legumes e molhos para acompanhar as refeições ou montar um prato.</p></article><article class="cat"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-5-4-10 0-8 7 1 5 4 7 8 5 4 2 7 0 8-5 2-7-3-11-8-7Z"/><path d="M12 7c0-3 2-4 4-4"/></svg></div><div class="chapter">Capítulo 6</div><h3>Lanches e Petiscos</h3><p>Opções para levar na bolsa ou deixar prontas e não ficar sem saber o que comer.</p></article><article class="cat"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v8a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M17 10h2a2.5 2.5 0 0 1 0 5h-2M8 3v2m5-2v2"/></svg></div><div class="chapter">Capítulo 7</div><h3>Smoothies, Sucos e Chás</h3><p>Bebidas para variar ao longo da sua rotina, com frutas e outros ingredientes do dia a dia.</p></article><article class="cat"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16V11H4v10ZM4 15c3 2 5-2 8 0s5-2 8 0M12 11V7m0-4v1"/></svg></div><div class="chapter">Capítulo 8</div><h3>Sobremesas Zero Açúcar</h3><p>Receitas doces para aproveitar a vontade de sobremesa sem adicionar açúcar.</p></article></div>
+ <div class="center-cta"><a class="btn" href="https://pay.kiwify.com.br/qnFgP2g" data-checkout>Quero as 500 receitas agora<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div></section>
+
+<section class="bonus-section" id="bonus"><div class="wrap">
+ <div class="head"><div class="eyebrow">Inclusos sem custo extra</div><h2>E você ainda leva <em>5 bônus grátis</em></h2><p class="lead">Materiais complementares para organizar a semana, variar os sabores e facilitar o preparo das refeições.</p></div>
+ <div class="bonus-grid"><article class="bonus"><div class="bonus-cover" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 3h2"/></svg><span>BÔNUS 01</span></div><div><span class="free">Grátis</span><h3>Cardápio Semanal de 7 Dias ("Desinche em 7 Dias") + Planejador Imprimível</h3><p>Organize as refeições da primeira semana e use o planejador imprimível para acompanhar seu cardápio.</p></div></article><article class="bonus"><div class="bonus-cover" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 7a7 7 0 0 1 12-1l2 6M4 12l2 6a7 7 0 0 0 12-1"/></svg><span>BÔNUS 02</span></div><div><span class="free">Grátis</span><h3>Guia Prático de Substituições no Mercado Brasileiro (Açúcar, Trigo e Óleos)</h3><p>Veja como substituir açúcar, trigo e óleos por opções encontradas nos mercados brasileiros.</p></div></article><article class="bonus"><div class="bonus-cover" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-5-4-10 0-8 7 1 5 4 7 8 5 4 2 7 0 8-5 2-7-3-11-8-7Z"/><path d="M12 7c0-3 2-4 4-4"/></svg><span>BÔNUS 03</span></div><div><span class="free">Grátis</span><h3>Lista de Compras Inteligente e Despensa Anti-Inflamatória</h3><p>Organize sua feira e mantenha a despensa preparada para as receitas da semana.</p></div></article><article class="bonus"><div class="bonus-cover" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s7 8 7 12a7 7 0 0 1-14 0c0-4 7-12 7-12Z"/></svg><span>BÔNUS 04</span></div><div><span class="free">Grátis</span><h3>Guia de 25 Molhos, Temperos e Caldos Base Anti-Inflamatórios</h3><p>25 preparações para dar mais sabor às refeições e facilitar o preparo do dia a dia.</p></div></article><article class="bonus"><div class="bonus-cover" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>BÔNUS 05</span></div><div><span class="free">Grátis</span><h3>Guia SOS: 20 Lanches e Smoothies de 5 Minutos</h3><p>20 opções rápidas para os dias corridos ou para quando bater a fome entre as refeições.</p></div></article></div>
+ <div class="center-cta"><a class="btn" href="https://pay.kiwify.com.br/qnFgP2g" data-checkout>Quero o guia com os 5 bônus<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div></section>
+
+<section class="white" id="dia-a-dia"><div class="wrap audience">
+ <div class="audience-photo"><img src="images/cafe-da-manha.webp" alt="Tigelas com frutas, iogurte e sementes" loading="lazy" width="601" height="901"><div class="audience-caption">Comida de verdade,<br>no seu ritmo.</div></div>
+ <div><div class="eyebrow">Para quem é e como usar</div><h2>Para quem quer cuidar da alimentação <em>sem complicar a rotina</em></h2>
+ <ul class="for-list">
+ <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>Quem quer começar 2027 com refeições mais leves e variadas.</span></li>
+ <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>Quem procura receitas sem açúcar e sem glúten para o dia a dia.</span></li>
+ <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>Quem cozinha para a família ou prepara as próprias marmitas.</span></li>
+ <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>Quem está começando na cozinha e precisa de ideias simples.</span></li>
+ </ul>
+ <div class="steps">
+ <div class="step"><span class="step-num">01</span><div><h3>Escolha algumas receitas</h3><p>Abra o guia e separe as opções que combinam com a sua semana.</p></div></div>
+ <div class="step"><span class="step-num">02</span><div><h3>Organize sua feira</h3><p>Use o Cardápio Semanal de 7 Dias e a Lista de Compras Inteligente para definir as refeições e organizar sua feira.</p></div></div>
+ <div class="step"><span class="step-num">03</span><div><h3>Prepare e aproveite</h3><p>Faça uma receita de cada vez ou adiante algumas porções para os dias mais corridos.</p></div></div>
+ </div></div>
+</div></section>
+
+<section class="offer-section" id="oferta"><div class="wrap">
+ <div class="offer">
+ <div class="offer-list"><div class="eyebrow">Oferta completa de virada de ano</div><h2>Tudo o que você recebe hoje</h2><p>Um único pagamento para ter o guia principal e todos os materiais complementares.</p><ul class="includes"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>Guia principal 500 Receitas Anti-Inflamatórias: Sem Açúcar e Sem Glúten</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span><b>Bônus 1:</b> Cardápio Semanal de 7 Dias ("Desinche em 7 Dias") + Planejador Imprimível</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span><b>Bônus 2:</b> Guia Prático de Substituições no Mercado Brasileiro (Açúcar, Trigo e Óleos)</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span><b>Bônus 3:</b> Lista de Compras Inteligente e Despensa Anti-Inflamatória</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span><b>Bônus 4:</b> Guia de 25 Molhos, Temperos e Caldos Base Anti-Inflamatórios</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span><b>Bônus 5:</b> Guia SOS: 20 Lanches e Smoothies de 5 Minutos</span></li></ul></div>
+ <div class="offer-buy"><div class="tag">Comece 2027 mais leve</div><span class="save" data-economia>Economize R$ 69,10</span><div class="old">De <del>R$ <span data-ancora>97</span></del></div><div class="new"><small>R$</small><span data-preco>27,90</span></div><div class="once">Pagamento único · Cartão ou Pix</div><a class="btn" href="https://pay.kiwify.com.br/qnFgP2g" data-checkout>Quero as 500 receitas agora<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><ul><li>Acesso imediato por e-mail depois da confirmação do pagamento</li><li>Guia digital + 5 bônus grátis</li><li>Garantia de <span data-garantia>7</span> dias</li></ul></div>
+ </div>
+</div></section>
+
+<section id="garantia"><div class="wrap"><div class="guarantee">
+ <div class="seal"><b><span data-garantia>7</span></b><span>dias de garantia</span></div>
+ <div><h2>Conheça o material com tranquilidade</h2><p>Você tem <strong><span data-garantia>7</span> dias de garantia</strong> a partir da compra para ler o guia e ver se ele combina com a sua rotina. Se não gostar, é só escrever para <a href="mailto:sarahprintes00@gmail.com">sarahprintes00@gmail.com</a> dentro desse prazo e pedir o <strong>reembolso integral</strong>.</p></div>
+</div></div></section>
+
+<section class="white" id="duvidas"><div class="wrap">
+ <div class="head"><div class="eyebrow">Tire suas dúvidas</div><h2>Perguntas frequentes</h2></div>
+ <div class="faq"><details><summary>Preciso comprar ingredientes caros ou importados?</summary><p>Não. A proposta é cozinhar com ingredientes fáceis de encontrar em mercados e feiras do Brasil, como arroz, feijão, mandioca, ovos, frutas, legumes e temperos naturais. Confira sempre os rótulos dos produtos embalados para verificar se contêm glúten ou açúcar.</p></details><details><summary>O material é físico ou digital?</summary><p>É um produto digital. Você recebe o guia principal e os 5 bônus na área de membros para consultar no celular, no tablet ou no computador. Nenhum livro físico será enviado.</p></details><details><summary>Não sei cozinhar muito bem. Consigo usar?</summary><p>Sim. As receitas são práticas e pensadas para o dia a dia. Você pode começar pelas preparações mais simples e pelo Cardápio Semanal de 7 Dias, escolhendo poucos pratos para a sua primeira semana.</p></details><details><summary>É mensalidade ou pagamento único?</summary><p>É pagamento único de R$ <span data-preco>27,90</span>. Não há mensalidade nem cobrança recorrente. Você pode pagar com cartão ou Pix.</p></details><details><summary>Como recebo o acesso?</summary><p>Acesso imediato por e-mail depois da confirmação do pagamento. O acesso à área de membros, com o guia e os 5 bônus, é enviado para o e-mail informado na compra, feita pela Kiwify. Confira também as pastas de spam e promoções. Se precisar de ajuda, escreva para <a href="mailto:sarahprintes00@gmail.com">sarahprintes00@gmail.com</a>.</p></details><details><summary>E se eu não gostar? Tem garantia?</summary><p>Sim. Você tem <span data-garantia>7</span> dias de garantia a partir da compra. Se o material não for para você, peça o reembolso integral pelo e-mail <a href="mailto:sarahprintes00@gmail.com">sarahprintes00@gmail.com</a>.</p></details><details><summary>O guia substitui um nutricionista ou médico?</summary><p>Não. Este é um material educativo de receitas e não substitui acompanhamento médico ou nutricional. Se você tem doença celíaca, alergias, diabetes ou outra condição de saúde, converse com um profissional antes de mudar sua alimentação.</p></details><details><summary>Vou ter o mesmo resultado que outras pessoas?</summary><p>Os resultados variam de pessoa para pessoa. O guia serve para facilitar a escolha e o preparo das suas refeições, trazendo mais variedade e praticidade para a sua rotina.</p></details></div>
+</div></section>
+
+<section class="final" id="final"><div class="wrap">
+ <h2>Comece 2027 mais leve,<br><em>com comida gostosa na mesa</em></h2>
+ <p>Tenha mais de 500 receitas e 5 bônus à mão para decidir o que cozinhar em cada dia do ano.</p>
+ <p class="final-price"><del>R$ <span data-ancora>97</span></del><strong>R$ <span data-preco>27,90</span></strong></p>
+ <a class="btn" href="https://pay.kiwify.com.br/qnFgP2g" data-checkout>Quero as 500 receitas agora<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div></section>
+</main>
+
+<footer id="rodape"><div class="wrap">
+ <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4C10 3 4 8 4 14c0 4 3 6 6 6 7 0 10-8 10-16Z"/><path d="M4 21 15 10"/></svg>500 Receitas Anti-Inflamatórias: Sem Açúcar e Sem Glúten</div>
+ <p>Material educativo de receitas. Não substitui acompanhamento médico ou nutricional. Os resultados variam de pessoa para pessoa.</p>
+ <p>Contato: <a href="mailto:sarahprintes00@gmail.com">sarahprintes00@gmail.com</a></p>
+ <div class="footer-links"><a href="termos/">Termos de Uso</a><a href="privacidade/">Política de Privacidade</a></div>
+ <p>Imagens meramente ilustrativas.</p>
+ <p>Este site não faz parte do site do Facebook ou da Meta Platforms, Inc. Além disso, este site não é endossado pelo Facebook ou pela Meta de nenhuma forma. Facebook e Instagram são marcas da Meta Platforms, Inc.</p>
+ <p>© 2026 · 500 Receitas Anti-Inflamatórias: Sem Açúcar e Sem Glúten</p>
+</div></footer>
+
+<aside class="sticky" id="sticky" aria-label="Comprar o guia" aria-hidden="true" inert>
+ <div class="sticky-price"><del>R$ <span data-ancora>97</span></del><strong>R$ <span data-preco>27,90</span></strong></div>
+ <a class="btn" href="https://pay.kiwify.com.br/qnFgP2g" data-checkout>Quero as 500 receitas agora<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</aside>
+<div class="pending" id="pending" role="status" hidden>Prévia: o link de pagamento ainda não está disponível.</div>
+</body>
+</html>
